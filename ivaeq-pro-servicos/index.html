@@ -312,7 +312,22 @@ function sortGraph(list){const map=new Map(list.map(c=>[c.code,c])),state=new Ma
  return {order:out,depth,maxDepth:Math.max(0,...depth.values()),cycles,missing};
 }
 function configure(d){data=d;comps=new Map(d.sinapiCompositions.map(c=>[code(c.code),c]));items=new Map(d.items.map(i=>[code(i.code),i]));states=new Map(d.states.map(s=>[s.uf,s]));cities=new Map(d.municipalities.map(c=>[c.id,c]));indices=new Map(d.sinapiCompositions.map((c,i)=>[code(c.code),i]));graph=sortGraph(d.sinapiCompositions);order=graph.order;revision=signature({base:d.sha256,states:d.states,municipalities:d.municipalities,overrides:d.overrides||[],aliases:d.aliases||[],profiles:d.profiles});F.setReferenceProvider(S);F.configure(d);return graph;}
-function annualDefaults(){return Object.fromEntries(YEARS.map((y,i)=>[y,{...(y===2026?{ibs:.1,cbs:.9}:{}),iva:[1,8.8,8.8,10.57,12.34,14.11,15.88,26.5][i],f:50,depurationFactor:F.transition(y),cprb:0,otherT:0,issOverride:null}]));}
+function annualDefaults(){const ibs=[.1,.1,.1,1.95,3.9,5.85,7.8,19.5],cbs=[.9,10.4,10.4,10.5,10.5,10.5,10.5,10.5];return Object.fromEntries(YEARS.map((y,i)=>[y,{ibs:ibs[i],cbs:cbs[i],iva:Number((ibs[i]+cbs[i]).toFixed(2)),f:50,depurationFactor:F.transition(y),cprb:0,otherT:0,issOverride:null}]));}
+function migrateTaxDefaults(pr){
+ if(pr.taxDefaultsVersion>=1)return;
+ const defaults=annualDefaults(),oldIbs=[.1,.1,.1,1.77,3.54,5.31,7.08,17.7],oldCbs=[.9,8.7,8.7,8.8,8.8,8.8,8.8,8.8],oldIva=[1,8.8,8.8,10.57,12.34,14.11,15.88,26.5];
+ let changed=false;
+ YEARS.forEach((y,i)=>{
+  const s=pr.years?.[y];if(!s)return;
+  const noSplit=s.ibs==null&&s.cbs==null;
+  const oldSplit=s.ibs===oldIbs[i]&&s.cbs===oldCbs[i];
+  if(s.iva===oldIva[i]&&(noSplit||oldSplit)){
+   Object.assign(s,{ibs:defaults[y].ibs,cbs:defaults[y].cbs,iva:defaults[y].iva});changed=true;
+  }
+ });
+ pr.taxDefaultsVersion=1;
+ if(changed){pr.audit=pr.audit||[];pr.audit.push({at:new Date().toISOString(),action:'Atualização CBS/IBS',detail:'10/12/2026: alíquotas-padrão de 2026 a 2033 atualizadas. Quantidades, custos e demais premissas preservados.'});}
+}
 function policyDefaults(){return {...S.defaults(),specificDefaults:true,noDoubleCount:true,laborMode:'parametric',acquisitionYear:2027};}
 function defaultContext(uf,regime='CSD',year=2027){const st=states.get(uf);return {enabled:true,uf,municipality:st?.capitalId,year,settings:annualDefaults()[year],supplier:'regular',operation:'internal',model:'estimate',projectReference:true,defaultBank:'SINAPI',sinapiPolicy:{...policyDefaults(),regime},inputAdjustments:{}};}
 function key(ctx){return signature({version:'4.0.0',revision,uf:ctx.uf,municipality:ctx.municipality,year:ctx.year,settings:ctx.settings,supplier:ctx.supplier,operation:ctx.operation,model:ctx.model,projectReference:ctx.projectReference,policy:ctx.sinapiPolicy,adjustments:ctx.inputAdjustments||{}});}
@@ -488,8 +503,8 @@ function annualBudget(p,year,getFactor){
  return {year:y,rows,direct,equivalent:fiscalComplete?equiv:null,credit:fiscalComplete?equiv*settings.iva/100:null,mat:fiscalComplete?mat:null,bdi:fiscalComplete&&!b.error?(legacy?oldPrice/direct-1:b.value):null,oldPrice,newPrice,delta:newPrice===null?null:newPrice-oldPrice,variation:newPrice===null||!oldPrice?null:newPrice/oldPrice-1,errors:[...new Set(errors)],valid,detail:b,legacy,coverage,partial,status,aggregationVersion:'4.3.0'};
 }
 
-function validateProject(p){if(!p||p.schema!=='ivaeq-services-v4')throw Error('Arquivo não é um projeto de serviços v4.');if(!Array.isArray(p.services)||p.services.length>50000)throw Error('Lista de serviços inválida.');if(!states.has(p.uf)||!cities.has(p.municipality)||cities.get(p.municipality).uf!==p.uf)throw Error('Localidade incompatível.');if(!REGIMES.includes(p.regime))throw Error('Regime inválido.');for(const y of YEARS){const s=p.years?.[y];if(!s)throw Error('Ano ausente: '+y);for(const k of ['iva','f','cprb','otherT'])if(!finite(s[k])||s[k]<0||s[k]>100)throw Error('Parâmetro anual inválido.');if(!finite(s.depurationFactor)||s.depurationFactor<0||s.depurationFactor>1)throw Error('Depuração inválida.');}const ids=new Set();for(const r of p.services){if(!r.id||ids.has(r.id))throw Error('Identificadores repetidos.');ids.add(r.id);if(typeof r.description!=='string'||!r.description.trim())throw Error('Descrição ausente.');}return true;}
-return {VERSION,YEARS,REGIMES,flags,configure,sortGraph,signature,canonical,key,defaultContext,annualDefaults,policyDefaults,contextFor,makeEvaluation,evaluate,refCost,refAS,auxRole,parseNumber,getK,bdi,manualFactor,quantityTolerance,quantityCheck,convertBalances,annualBudget,validateProject,code,getGraph:()=>graph,getData:()=>data,getIndex:c=>indices.get(code(c)),getComposition:c=>comps.get(code(c)),getItem:c=>items.get(code(c)),getRevision:()=>revision};
+function validateProject(p){if(!p||p.schema!=='ivaeq-services-v4')throw Error('Arquivo não é um projeto de serviços v4.');if(!Array.isArray(p.services)||p.services.length>50000)throw Error('Lista de serviços inválida.');if(!states.has(p.uf)||!cities.has(p.municipality)||cities.get(p.municipality).uf!==p.uf)throw Error('Localidade incompatível.');if(!REGIMES.includes(p.regime))throw Error('Regime inválido.');migrateTaxDefaults(p);for(const y of YEARS){const s=p.years?.[y];if(!s)throw Error('Ano ausente: '+y);for(const k of ['iva','f','cprb','otherT'])if(!finite(s[k])||s[k]<0||s[k]>100)throw Error('Parâmetro anual inválido.');if(!finite(s.depurationFactor)||s.depurationFactor<0||s.depurationFactor>1)throw Error('Depuração inválida.');}const ids=new Set();for(const r of p.services){if(!r.id||ids.has(r.id))throw Error('Identificadores repetidos.');ids.add(r.id);if(typeof r.description!=='string'||!r.description.trim())throw Error('Descrição ausente.');}return true;}
+return {VERSION,YEARS,REGIMES,flags,configure,sortGraph,signature,canonical,key,defaultContext,annualDefaults,migrateTaxDefaults,policyDefaults,contextFor,makeEvaluation,evaluate,refCost,refAS,auxRole,parseNumber,getK,bdi,manualFactor,quantityTolerance,quantityCheck,convertBalances,annualBudget,validateProject,code,getGraph:()=>graph,getData:()=>data,getIndex:c=>indices.get(code(c)),getComposition:c=>comps.get(code(c)),getItem:c=>items.get(code(c)),getRevision:()=>revision};
 });
 </script><script>/* Memória auditável v4.1. Camada de exposição: não altera os três motores nem a matriz v4.
  * As parcelas monetárias conciliadas propagam exatamente os pesos do motor de serviços.
@@ -637,7 +652,7 @@ function saveSoon(){clearTimeout(savingTimer);$('#saveStatus').textContent='Alte
 function applyCustom(c={}){for(const name of ['states','municipalities']){const map=new Map((baseData?.[name]||data[name]).map(r=>[r.id,clone(r)]));for(const r of c[name]||[])map.set(r.id,r);data[name]=[...map.values()];}data.overrides=c.overrides||[];data.aliases=c.aliases||[];}
 function reconfigure(){E.configure(data);packets.clear();results={};}
 function blankProject(){const pr={migration43:true,schema:'ivaeq-services-v4',id:uid(),name:'Novo contrato de obras',contract:'',uf:'MG',municipality:'MG|belo-horizonte',regime:'CSD',reference:'08/2026',supplier:'regular',validationMode:'estimate',projectReference:true,budgetYear:2027,originalBdi:22.47,ac:4,risk:1.27,sg:.8,df:1.23,profit:6.47,kMode:'explicit',k:1.14325745,kReason:'Parâmetro econômico do cenário demonstrativo; editar conforme o contrato.',issTaxableShare:60,baseline2026:true,balanceMode:'snapshot',years:E.annualDefaults(),equipmentPolicy:E.policyDefaults(),inputAdjustments:{},services:[],notes:'',audit:[],createdAt:new Date().toISOString()};return pr;}
-function demoProject(){const pr=clone(EXAMPLE43);pr.id=uid();pr.createdAt=new Date().toISOString();pr.migration43=true;return pr;}
+function demoProject(){const pr=clone(EXAMPLE43);E.migrateTaxDefaults(pr);pr.id=uid();pr.createdAt=new Date().toISOString();pr.migration43=true;return pr;}
 function migrate43(pr){
  if(pr.migration43)return;
  pr.years=pr.years||E.annualDefaults();pr.years[2026]={...pr.years[2026],iva:1,ibs:.1,cbs:.9};
