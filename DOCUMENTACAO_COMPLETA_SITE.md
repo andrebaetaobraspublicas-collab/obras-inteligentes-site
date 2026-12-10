@@ -13,6 +13,8 @@ Este arquivo registra o estado atual do site, dos aplicativos publicados, da est
 
 ## Resumo do site
 
+Em 10/12/2026, atualizados os padroes CBS/IBS de `/credito-iva-sicro/` para a mesma tabela do SINAPI: CBS 0,9/10,4/10,4/10,5/10,5/10,5/10,5/10,5%; IBS 0,1/0,1/0,1/1,95/3,9/5,85/7,8/19,5% (2026 a 2033). Migracao unica dos antigos padroes, preservando taxas personalizadas distintas. Nenhum redutor governamental incluido. Bases SICRO, cargas unitarias de combustiveis e demais parametros preservados. Backup: `backups/credito-iva-sicro-before-rates-20261210.html`. Teste: `node tests/sicro-iva-rates.cjs`.
+
 Em 10/12/2026, atualizados somente os padroes CBS/IBS de `/credito-iva-sinapi/` conforme tabela fornecida: CBS 0,9/10,4/10,4/10,5/10,5/10,5/10,5/10,5%; IBS 0,1/0,1/0,1/1,95/3,9/5,85/7,8/19,5% (2026 a 2033). Migracao unica dos antigos padroes, preservando valores personalizados distintos. Nenhum campo de redutor governamental incluido, conforme orientacao final do usuario. Mantidas as bases SINAPI, as cargas unitarias de combustiveis e os demais parametros. Backup: `backups/credito-iva-sinapi-before-rates-20261210.html`. Teste: `node tests/sinapi-iva-rates.cjs`.
 
 Em 10/12/2026, atualizados os parametros padrao do `/precoiva-pro/` nas tres abas: CBS 10,4%, IBS 0,1% (soma nominal 10,5%) e redutor governamental 39,7%. Atualizados exemplos e migracao unica dos antigos padroes salvos no conversor e nas atas, preservando itens e taxas personalizadas diferentes dos antigos padroes. Mantidas as regras de aplicabilidade do redutor e os avisos legais. Backup: `backups/precoiva-pro-before-defaults-20261210-004547.html`. Teste: `node tests/precoiva-defaults.cjs`.
