@@ -1,6 +1,6 @@
 # Documentacao completa do site Obras Inteligentes
 
-Atualizado em: 21/11/2026
+Atualizado em: 10/12/2026
 Dominio publicado: https://www.obrasinteligentes.ia.br/  
 Diretorio local principal: `C:\Obras Inteligentes`  
 Repositorio GitHub: `https://github.com/andrebaetaobraspublicas-collab/obras-inteligentes-site.git`  
@@ -12,6 +12,8 @@ Ultimo commit base verificado nesta documentacao: `c2d2bf7` - `Documenta site Ob
 Este arquivo registra o estado atual do site, dos aplicativos publicados, da estrutura local e do fluxo de publicacao. Ele deve ser lido por qualquer novo prompt/atendimento antes de continuar alteracoes no site.
 
 ## Resumo do site
+
+Em 10/12/2026, atualizados os parametros padrao do `/precoiva-pro/` nas tres abas: CBS 10,4%, IBS 0,1% (soma nominal 10,5%) e redutor governamental 39,7%. Atualizados exemplos e migracao unica dos antigos padroes salvos no conversor e nas atas, preservando itens e taxas personalizadas diferentes dos antigos padroes. Mantidas as regras de aplicabilidade do redutor e os avisos legais. Backup: `backups/precoiva-pro-before-defaults-20261210-004547.html`. Teste: `node tests/precoiva-defaults.cjs`.
 
 Em 21/11/2026, atualizado `EstruturaCalc PRO` para 2.1.2 na rota `/estruturacalc-pro/`, com copia integral de `C:\Users\ACER\Documents\Downloads\EstruturaCalc_PRO_v2_1_2.html`. Mantidos card, menu Estruturas e endereco. Backup anterior: `backups/estruturacalc-pro-before-v212-20261121-173621.html`. Validada a sintaxe de 62 scripts e a identidade da copia; verificacao nao representa homologacao dos calculos.
 
