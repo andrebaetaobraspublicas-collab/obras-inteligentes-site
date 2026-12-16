@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Reforma Tributária, Pesquisa de Preços e Reequilíbrio Econômico-Financeiro: uma Metodologia de Cálculo Aplicável a Compras Públicas.">
+  <title>Reforma Tributária e Reequilíbrio nas Compras Públicas | Obras Inteligentes</title>
+  <link rel="stylesheet" href="../artigo.css">
+</head>
+<body data-pages="48">
+  <nav class="top">
+    <div class="top-inner">
+      <div class="brand">
+        <a href="/">Obras Inteligentes</a>
+        <a href="/#conteudo">Artigos</a>
+      </div>
+      <div class="actions">
+        <a class="btn" href="../pdfs/reforma-tributaria-reequilibrio-compras-publicas.pdf" target="_blank" rel="noopener">Abrir PDF original</a>
+        <a class="btn primary" href="../pdfs/reforma-tributaria-reequilibrio-compras-publicas.pdf" download>Baixar PDF</a>
+      </div>
+    </div>
+  </nav>
+  <header>
+    <div class="eyebrow">Tributação e contratos</div>
+    <h1>Reforma Tributária, Pesquisa de Preços e Reequilíbrio Econômico-Financeiro: uma Metodologia de Cálculo Aplicável a Compras Públicas</h1>
+    <p class="lead">Metodologia para analisar os impactos do IBS e da CBS sobre preços de revenda à Administração Pública, considerando custos líquidos, créditos recuperáveis e tributação da saída.</p>
+    <div class="meta">
+      <span>Autores: Benjamin Zymler, Rafael Jardim Cavalcante, André Pachioni Baeta e Karine Lilian de Sousa Costa Machado</span>
+      <span>Dezembro de 2026</span>
+      <span>48 páginas</span>
+    </div>
+  </header>
+  <main class="viewer">
+    <div class="note">As páginas abaixo preservam a formatação original do artigo, incluindo tabelas, fórmulas, figuras e notas. O PDF original também está disponível para leitura e download nos links acima.</div>
+    <div class="pages" id="pages"></div>
+  </main>
+  <footer>www.obrasinteligentes.ia.br</footer>
+  <script>
+    const total = Number(document.body.dataset.pages);
+    const box = document.getElementById('pages');
+    for (let i = 1; i <= total; i++) {
+      const page = document.createElement('section');
+      page.className = 'page';
+      const n = String(i).padStart(2, '0');
+      page.innerHTML = `<img loading="lazy" decoding="async" src="pages/page-${n}.png" alt="Página ${i} do artigo Reforma Tributária, Pesquisa de Preços e Reequilíbrio Econômico-Financeiro"><div class="page-caption">Página ${i} de ${total}</div>`;
+      box.appendChild(page);
+    }
+  </script>
+</body>
+</html>

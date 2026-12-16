@@ -13,6 +13,8 @@ Este arquivo registra o estado atual do site, dos aplicativos publicados, da est
 
 ## Resumo do site
 
+Em 16/12/2026, incluido o quinto artigo, `Reforma Tributaria, Pesquisa de Precos e Reequilibrio Economico-Financeiro: uma Metodologia de Calculo Aplicavel a Compras Publicas`, na rota `/artigos/reforma-tributaria-reequilibrio-compras-publicas/`. Autores: Benjamin Zymler, Rafael Jardim Cavalcante, Andre Pachioni Baeta e Karine Lilian de Sousa Costa Machado. PDF original integral em `artigos/pdfs/reforma-tributaria-reequilibrio-compras-publicas.pdf`; 48 paginas renderizadas em PNG, seguindo o padrao existente de leitura fiel, com download do original. Card junto aos quatro artigos anteriores e integrado automaticamente a busca/filtro Artigos. Cinco colunas em telas a partir de 1500px; responsividade anterior preservada. Backup: `backups/index-before-artigo-reequilibrio-20261216.html`.
+
 Em 16/12/2026, atualizado `/avaliapro/` com copia integral de `C:\Users\ACER\Documents\Downloads\AvaliaPRO_DF.html`, identificado como AvaliaPRO - Mercado do Distrito Federal. Mantidos card e filtro Orcamento. Backup anterior: `backups/avaliapro-before-df-20261216-194833.html`. Validada sintaxe do script e identidade da copia; nenhum outro aplicativo alterado.
 
 Em 16/12/2026, incluido o card 122 `AvaliaPRO` na rota `/avaliapro/`, com copia integral de `C:\Users\ACER\Documents\Downloads\AvaliaPRO (1).html`. Disponivel em Todos, no filtro `Orcamento`, na busca e no rodape. Backup da home: `backups/index-before-avaliapro-20261216.html`. Nenhum aplicativo existente substituido; publicacao nao representa homologacao dos calculos.
