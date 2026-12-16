@@ -13,6 +13,8 @@ Este arquivo registra o estado atual do site, dos aplicativos publicados, da est
 
 ## Resumo do site
 
+Em 16/12/2026, atualizado `/avaliapro/` com copia integral de `C:\Users\ACER\Documents\Downloads\AvaliaPRO_DF.html`, identificado como AvaliaPRO - Mercado do Distrito Federal. Mantidos card e filtro Orcamento. Backup anterior: `backups/avaliapro-before-df-20261216-194833.html`. Validada sintaxe do script e identidade da copia; nenhum outro aplicativo alterado.
+
 Em 16/12/2026, incluido o card 122 `AvaliaPRO` na rota `/avaliapro/`, com copia integral de `C:\Users\ACER\Documents\Downloads\AvaliaPRO (1).html`. Disponivel em Todos, no filtro `Orcamento`, na busca e no rodape. Backup da home: `backups/index-before-avaliapro-20261216.html`. Nenhum aplicativo existente substituido; publicacao nao representa homologacao dos calculos.
 
 Em 10/12/2026, atualizados os padroes CBS/IBS de `/ivaeq-pro-servicos/` para a tabela comum de 2026 a 2033 (CBS 0,9/10,4/10,4/10,5/10,5/10,5/10,5/10,5%; IBS 0,1/0,1/0,1/1,95/3,9/5,85/7,8/19,5%). IVA combinado atualizado em conjunto, com desmembramento explicito de CBS/IBS em todos os anos. Migracao do exemplo e dos antigos padroes de projetos salvos/importados, preservando cenarios com taxas personalizadas distintas e sem alterar f, custos ou quantidades. Backup: `backups/ivaeq-pro-servicos-before-rates-20261210.html`. Teste: `node tests/ivaeq-services-rates.cjs`.
