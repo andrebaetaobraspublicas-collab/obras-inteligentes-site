@@ -1,6 +1,6 @@
 # Documentacao completa do site Obras Inteligentes
 
-Atualizado em: 10/12/2026
+Atualizado em: 16/12/2026
 Dominio publicado: https://www.obrasinteligentes.ia.br/  
 Diretorio local principal: `C:\Obras Inteligentes`  
 Repositorio GitHub: `https://github.com/andrebaetaobraspublicas-collab/obras-inteligentes-site.git`  
@@ -12,6 +12,8 @@ Ultimo commit base verificado nesta documentacao: `c2d2bf7` - `Documenta site Ob
 Este arquivo registra o estado atual do site, dos aplicativos publicados, da estrutura local e do fluxo de publicacao. Ele deve ser lido por qualquer novo prompt/atendimento antes de continuar alteracoes no site.
 
 ## Resumo do site
+
+Em 16/12/2026, incluido o card 122 `AvaliaPRO` na rota `/avaliapro/`, com copia integral de `C:\Users\ACER\Documents\Downloads\AvaliaPRO (1).html`. Disponivel em Todos, no filtro `Orcamento`, na busca e no rodape. Backup da home: `backups/index-before-avaliapro-20261216.html`. Nenhum aplicativo existente substituido; publicacao nao representa homologacao dos calculos.
 
 Em 10/12/2026, atualizados os padroes CBS/IBS de `/ivaeq-pro-servicos/` para a tabela comum de 2026 a 2033 (CBS 0,9/10,4/10,4/10,5/10,5/10,5/10,5/10,5%; IBS 0,1/0,1/0,1/1,95/3,9/5,85/7,8/19,5%). IVA combinado atualizado em conjunto, com desmembramento explicito de CBS/IBS em todos os anos. Migracao do exemplo e dos antigos padroes de projetos salvos/importados, preservando cenarios com taxas personalizadas distintas e sem alterar f, custos ou quantidades. Backup: `backups/ivaeq-pro-servicos-before-rates-20261210.html`. Teste: `node tests/ivaeq-services-rates.cjs`.
 
