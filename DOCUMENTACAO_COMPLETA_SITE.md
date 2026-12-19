@@ -13,6 +13,8 @@ Este arquivo registra o estado atual do site, dos aplicativos publicados, da est
 
 ## Resumo do site
 
+Incluido o card 125 `FuroCheck Pro` na rota `/furocheck-pro/`, com copia integral de `C:\Users\ACER\Documents\Downloads\FuroCheck_Pro (1).html`. Disponivel em Todos, filtro `Estruturas`, busca e rodape. Avisos legais e regras do anexo preservados. Backup da home: `backups/index-before-furocheck-pro-20261219-195409.html`. Nenhum aplicativo existente alterado; publicacao nao representa homologacao das verificacoes estruturais.
+
 Incluido o card 124 `Assistente de reequilibrio contratual - Acordao TCU 3.290/2026-Plenario`, nome solicitado pelo usuario, na rota `/assistente-reequilibrio-contratual/`. Copia integral de `C:\Users\ACER\Documents\Downloads\Tabela_B1_Reequilibrio_2027.html`; titulo interno e conteudo do anexo preservados. Disponivel em Todos, filtro `Reforma Tributaria`, busca e rodape. Backup: `backups/index-before-assistente-reequilibrio-20261219-060953.html`. Nenhum aplicativo existente substituido; a inclusao do nome nao constitui verificacao juridica do acordao.
 
 Em 16/12/2026, incluido o card 123 `Credito de IVA na SEINFRA v1.0` na rota `/credito-iva-seinfra/`, com copia integral de `C:\Users\ACER\Documents\Downloads\credito-iva-seinfra-v1.0.html`. Disponivel em Todos, no filtro `Reforma Tributaria`, na busca e no rodape. Backup da home: `backups/index-before-credito-iva-seinfra-20261216.html`. Nenhum aplicativo existente alterado.
