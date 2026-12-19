@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabela B.1 · Reequilíbrio 2026→2027 · Apêndices A e B</title>
+<style>
+:root{--bg:#f4f6f9;--fg:#17202b;--muted:#5a6575;--card:#fff;--line:#dce1e7;--acc:#0b5cad;--acc-soft:#e4eefa;--pos:#9a4a00;--neg:#0b5cad;--warn-bg:#fff6df;--warn-line:#e0b84b;--err:#b3261e;--ok:#1e7a3c;--hl:#fff4c7;--col:#eaf3ff;--flip:#ffe08a}
+[data-theme=dark]{--bg:#0f141a;--fg:#e5eaf0;--muted:#97a2b2;--card:#182029;--line:#2a3441;--acc:#6aa8ec;--acc-soft:#1b2b3d;--pos:#f0a35e;--neg:#7cb8f5;--warn-bg:#2b2414;--warn-line:#8a6d1f;--err:#ff8a80;--ok:#6fd39a;--hl:#35301a;--col:#16263a;--flip:#5a4a12}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+button,input,select{font:inherit;color:inherit}
+header{display:flex;align-items:center;gap:16px;padding:14px 24px;background:var(--card);border-bottom:1px solid var(--line)}
+header h1{font-size:17px;margin:0;font-weight:650}
+header .sub{color:var(--muted);font-size:13px}
+header .sp{flex:1}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 12px;cursor:pointer}
+.btn:hover{border-color:var(--acc)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+nav.tabs{display:flex;gap:2px;padding:0 24px;background:var(--card);border-bottom:1px solid var(--line);overflow-x:auto}
+nav.tabs button{border:0;background:none;padding:11px 16px;cursor:pointer;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap}
+nav.tabs button.on{color:var(--fg);border-bottom-color:var(--acc);font-weight:600}
+main{max-width:1240px;margin:0 auto;padding:22px 24px 60px}
+section.tab{display:none}
+section.tab.on{display:block}
+h2{font-size:20px;margin:0 0 4px}
+h3{font-size:15px;margin:18px 0 8px}
+p.lead{color:var(--muted);margin:0 0 18px;max-width:900px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{margin-top:0}
+label.f{display:grid;grid-template-columns:1fr 130px;align-items:center;gap:10px;margin:7px 0;font-size:14px}
+label.f small{display:block;color:var(--muted);font-size:12px}
+label.f input,label.f select{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:var(--bg);text-align:right}
+label.f select{text-align:left}
+label.f input.bad{border-color:var(--err);outline:1px solid var(--err)}
+label.chk{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:14px}
+.wide label.f{grid-template-columns:1fr 210px}
+.derived{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:14px}
+.derived b{text-align:right;font-variant-numeric:tabular-nums}
+.alert{border:1px solid var(--warn-line);background:var(--warn-bg);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:14px}
+.alert.err{border-color:var(--err)}
+.errs{color:var(--err);font-size:13px;min-height:1em}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.row .sp{flex:1}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--card);max-height:70vh}
+table.t{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+table.t th,table.t td{padding:6px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+table.t thead th{position:sticky;top:0;background:var(--card);z-index:1;font-weight:600;vertical-align:bottom}
+table.t thead tr:nth-child(2) th{top:31px}
+table.t tbody th{text-align:center;font-weight:600}
+table.t tbody tr{cursor:pointer}
+table.t tbody tr:hover td,table.t tbody tr:hover th{background:var(--acc-soft)}
+table.t td.aplic,table.t th.aplic{background:var(--col)}
+table.t tr.sel td,table.t tr.sel th{background:var(--hl)!important}
+table.t td.flip{box-shadow:inset 0 0 0 2px var(--flip);font-weight:650}
+.pos{color:var(--pos)} .neg{color:var(--neg)}
+.small{font-size:12px;color:var(--muted)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.kpi span{display:block;font-size:12px;color:var(--muted)}
+.kpi b{font-size:19px;font-variant-numeric:tabular-nums}
+.memo{font-size:14px}
+.memo table{border-collapse:collapse;width:100%}
+.memo td{padding:4px 8px;border-bottom:1px dashed var(--line);font-variant-numeric:tabular-nums}
+.memo td:last-child{text-align:right;white-space:nowrap}
+.memo code{font-size:12px;color:var(--muted)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:6px 0}
+.legend i{display:inline-block;width:14px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+/* manual */
+.man{display:grid;grid-template-columns:230px 1fr;gap:20px}
+.man nav{position:sticky;top:10px;align-self:start;display:flex;flex-direction:column;gap:2px}
+.man nav a{color:var(--muted);text-decoration:none;padding:5px 10px;border-radius:7px;font-size:14px}
+.man nav a:hover,.man nav a.on{background:var(--acc-soft);color:var(--fg)}
+.man input[type=search]{width:100%;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);margin-bottom:8px}
+.man article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 22px 18px;margin-bottom:14px}
+.man article.hide{display:none}
+.eq{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-family:ui-monospace,Consolas,monospace;font-size:13.5px;margin:8px 0;overflow-x:auto;white-space:pre}
+.ck td.ok{color:var(--ok);font-weight:700;text-align:center}
+.ck td.no{color:var(--err);font-weight:700;text-align:center}
+footer{max-width:1240px;margin:0 auto;padding:0 24px 30px;color:var(--muted);font-size:12px}
+/* splash + modal */
+#splash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#123a66,#07111d 70%);color:#fff;transition:opacity .5s}
+#splash.out{opacity:0;pointer-events:none}
+#splash svg{width:min(620px,90vw);height:auto}
+#splash .ttl{font-size:24px;font-weight:650;letter-spacing:.3px;opacity:0;animation:fadein .8s 1.6s forwards;text-align:center}
+#splash .st{font-size:14px;color:#a9c3e0;opacity:0;animation:fadein .8s 2.2s forwards;text-align:center;margin-top:4px}
+#splash button{position:absolute;right:20px;bottom:20px;background:transparent;border:1px solid #5b7da3;color:#cfe0f3;border-radius:8px;padding:6px 12px;cursor:pointer}
+.sp-cell{opacity:0;animation:cellin .35s ease forwards}
+.sp-line{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2s .9s ease-out forwards}
+.sp-dot{opacity:0;animation:fadein .4s 2.6s forwards}
+@keyframes cellin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadein{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.sp-cell,.sp-line,.sp-dot,#splash .ttl,#splash .st{animation-duration:.01s!important;animation-delay:0s!important}}
+.modal{position:fixed;inset:0;z-index:150;background:rgba(5,10,18,.65);display:flex;align-items:center;justify-content:center;padding:20px}
+.modal[hidden]{display:none}
+.modal .box{background:var(--card);color:var(--fg);border-radius:14px;max-width:680px;width:100%;padding:22px 26px;max-height:88vh;overflow:auto;border:1px solid var(--line)}
+.modal h2{margin-bottom:10px}
+.modal ol{padding-left:20px;font-size:14px}
+.modal li{margin:6px 0}
+@media print{
+  header,nav.tabs,.noprint,footer,#splash,.modal{display:none!important}
+  body{background:#fff;color:#000;font-size:11px}
+  main{max-width:none;padding:0}
+  .tw{max-height:none;overflow:visible;border:0}
+  table.t th,table.t td{padding:2px 6px;font-size:10px}
+  table.t thead th{position:static}
+  .card,.kpi div{border-color:#bbb}
+  .print-head{display:block!important}
+}
+.print-head{display:none;font-size:11px;margin-bottom:8px}
+@media (max-width:820px){.man{grid-template-columns:1fr}.man nav{position:static}label.f{grid-template-columns:1fr 110px}}
+</style>
+</head>
+<body>
+
+<div id="splash" role="presentation">
+  <svg id="sp-svg" viewBox="0 0 600 260" aria-hidden="true"></svg>
+  <div class="ttl">Tabela B.1 · Reequilíbrio 2026 → 2027</div>
+  <div class="st">Apêndices A e B · serviços terceirizados · IBS/CBS</div>
+  <button type="button" id="sp-skip">Pular</button>
+</div>
+
+<div class="modal" id="legal" hidden>
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="legal-t">
+    <h2 id="legal-t">Avisos antes de usar</h2>
+    <ol>
+      <li>Esta é uma ferramenta independente de apoio ao cálculo. Ela <b>não é publicação oficial do Tribunal de Contas da União</b> nem substitui o acórdão, o voto ou a regulamentação aplicável.</li>
+      <li>Os cálculos reproduzem a metodologia dos Apêndices A e B do voto condutor do acórdão proferido no TC 021.739/2026-9. Fora das premissas do voto (redutor governamental, regime regular de IBS/CBS, crédito integral, mesmo conjunto de aquisições elegíveis em 2026 e 2027), os resultados são apenas estimativas.</li>
+      <li>Os resultados medem apenas os <b>efeitos diretos</b> da mudança tributária. Variações de preços de insumos, de margens, de salários e outros efeitos indiretos exigem demonstração própria.</li>
+      <li>A inclusão do IBS e da CBS na base de cálculo do ISS depende do município. Consulte a Fazenda municipal competente.</li>
+      <li>O resultado é referencial. Não constitui parecer jurídico, consultoria tributária nem decisão sobre reequilíbrio. Metodologia diversa, desde que fundamentada, não é irregularidade.</li>
+      <li>Os dados ficam somente neste navegador (armazenamento local). Nada é enviado para servidores.</li>
+    </ol>
+    <label class="chk"><input type="checkbox" id="legal-ok"> Li e concordo com os avisos acima.</label>
+    <div class="row"><span class="sp"></span><button type="button" class="btn pri" id="legal-go" disabled>Entrar no sistema</button></div>
+  </div>
+</div>
+
+<header>
+  <div>
+    <h1>Tabela B.1 · Reequilíbrio de 2026 para 2027</h1>
+    <div class="sub">Reprodução paramétrica dos Apêndices A e B do voto (TC 021.739/2026-9)</div>
+  </div>
+  <span class="sp"></span>
+  <button type="button" class="btn" id="theme" title="Alternar tema claro/escuro">◐ Tema</button>
+</header>
+<nav class="tabs" id="tabs">
+  <button type="button" data-tab="premissas" class="on">Premissas</button>
+  <button type="button" data-tab="a">Apêndice A · Orçamento novo</button>
+  <button type="button" data-tab="b">Tabela B.1 · Reequilíbrio</button>
+  <button type="button" data-tab="fc">Fator de correção</button>
+  <button type="button" data-tab="manual">Manual</button>
+</nav>
+
+<main>
+<!-- ============ PREMISSAS ============ -->
+<section class="tab on" id="tab-premissas">
+  <h2>Premissas</h2>
+  <p class="lead">Os valores padrão são os do voto (K = 1,15; ICMS de 18%; ISS de 5%; CBS de 11,2% e IBS de 0,1%; redutor de 44,2%). Qualquer alteração recalcula na hora todas as abas.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Formação do preço</h3>
+      <label class="f">Fator K<small>despesas indiretas e lucro sobre o custo direto</small><input type="number" step="0.01" data-k="K" data-min="1" data-max="3"></label>
+      <label class="f">ICMS médio nas aquisições elegíveis (%)<small>participação no preço bruto da compra</small><input type="number" step="0.01" data-k="icms" data-min="0" data-max="99"></label>
+      <label class="f">Alíquota de ISS (%)<small>2026 e 2027</small><input type="number" step="0.01" data-k="iss" data-min="0" data-max="99"></label>
+      <label class="f">Base do ISS em 2027<small>tratamento do município</small><select data-k="base"><option value="com">ISS inclui IBS/CBS na base</option><option value="sem">ISS exclui IBS/CBS da base</option></select></label>
+    </div>
+    <div class="card">
+      <h3>Regime tributário da contratada (2026)</h3>
+      <label class="f">Regime<small>natureza tributária da receita do serviço</small><select data-k="regime">
+        <option value="LP">Lucro Presumido (PIS/Cofins cumulativo)</option>
+        <option value="LR">Lucro Real (PIS/Cofins não cumulativo)</option>
+        <option value="LRC">Lucro Real com receita cumulativa</option>
+        <option value="SN">Simples Nacional</option></select></label>
+      <label class="f">PIS/Cofins cumulativo (%)<small>LP e receitas cumulativas do LR</small><input type="number" step="0.01" data-k="pisCum" data-min="0" data-max="99"></label>
+      <label class="f">PIS/Cofins não cumulativo (%)<small>LR; gera crédito sobre materiais</small><input type="number" step="0.01" data-k="pisNC" data-min="0" data-max="99"></label>
+      <div class="small">Receita cumulativa no Lucro Real: por exemplo, segurança privada (Lei 14.967/2024). Use a coluna cumulativa.</div>
+      <div class="alert err" id="sn-alert" hidden><b>Simples Nacional:</b> a Tabela B.1 não se aplica à prestadora optante pelo Simples. Em 2027 a CBS substitui o PIS e a Cofins no documento único de arrecadação, sem alteração da alíquota nominal. Para quem permanece integralmente no regime simplificado, em regra, isso não justifica reequilíbrio. A opção pelo Simples Híbrido é escolha empresarial e não entra no cálculo do reequilíbrio.</div>
+    </div>
+    <div class="card">
+      <h3>IBS e CBS (2027)</h3>
+      <label class="f">CBS (%)<input type="number" step="0.01" data-k="cbs" data-min="0" data-max="99"></label>
+      <label class="f">IBS (%)<input type="number" step="0.01" data-k="ibs" data-min="0" data-max="99"></label>
+      <label class="chk"><input type="checkbox" data-k="elegivel"> Prestação elegível ao redutor de compras governamentais</label>
+      <label class="f">Redutor governamental (%)<input type="number" step="0.01" data-k="redutor" data-min="0" data-max="100"></label>
+      <label class="f">IVA de saída sem redutor (%)<small>usado se a prestação não for elegível</small><input type="number" step="0.01" data-k="ivaSaida" data-min="0" data-max="99"></label>
+      <div class="derived" style="margin-top:10px">
+        <span>IVA nas compras de insumos (CBS + IBS)</span><b id="d-ivac"></b>
+        <span>IVA na prestação</span><b id="d-ivap"></b>
+      </div>
+      <div class="alert" id="red-alert" hidden>Prestação fora do redutor. As quatro colunas do voto pressupõem o redutor; aqui o cálculo usa a alíquota de saída informada.</div>
+    </div>
+  </div>
+  <div class="errs" id="errs"></div>
+  <div class="row noprint">
+    <button type="button" class="btn" id="reset">Restaurar premissas do voto</button>
+    <span class="sp"></span>
+    <input type="text" id="set-name" placeholder="Nome do conjunto" style="padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)">
+    <button type="button" class="btn" id="set-save">Salvar conjunto</button>
+    <select id="set-list" style="padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)"><option value="">Conjuntos salvos…</option></select>
+    <button type="button" class="btn" id="set-load">Carregar</button>
+    <button type="button" class="btn" id="set-del">Excluir</button>
+  </div>
+  <div class="alert" id="diverge" hidden></div>
+</section>
+
+<!-- ============ APÊNDICE A ============ -->
+<section class="tab" id="tab-a">
+  <div class="print-head" id="ph-a"></div>
+  <h2>Apêndice A · Orçamento de contrato novo (2027)</h2>
+  <p class="lead">A partir do custo direto bruto (CD), estima o crédito de IBS/CBS sobre as aquisições elegíveis (%MAT) e forma o preço de venda nas duas hipóteses de base do ISS.</p>
+  <div class="alert err" id="a-sn" hidden>Simples Nacional: a metodologia do Apêndice A pressupõe contratada no regime regular de IBS e CBS. Os valores abaixo são apenas ilustrativos.</div>
+  <div class="grid">
+    <div class="card wide">
+      <h3>Dados do orçamento</h3>
+      <label class="f">Custo direto bruto anual, CD (R$)<input type="number" step="0.01" data-k="cdA" data-min="0.01" data-max="1e13"></label>
+      <label class="f">%MAT: aquisições elegíveis ao crédito (%)<input type="number" step="0.01" data-k="matA" data-min="0" data-max="100"></label>
+      <label class="f">Passo da Tabela A.1 (pontos de %MAT)<input type="number" step="0.5" data-k="passoA" data-min="0.5" data-max="50"></label>
+      <div class="small">K, ICMS, ISS e alíquotas vêm da aba Premissas.</div>
+    </div>
+    <div class="card memo" id="a-memo"></div>
+  </div>
+  <div class="kpi" id="a-kpi"></div>
+  <div class="row noprint"><h3 style="margin:0">Tabela A.1 · Preço de venda por %MAT (gerada)</h3><span class="sp"></span>
+    <button type="button" class="btn" data-exp="csv-a">CSV</button><button type="button" class="btn" data-exp="xlsx">Excel (.xlsx)</button><button type="button" class="btn" data-exp="pdf">PDF</button></div>
+  <div class="tw"><table class="t" id="tab-a1"></table></div>
+</section>
+
+<!-- ============ TABELA B.1 ============ -->
+<section class="tab" id="tab-b">
+  <div class="print-head" id="ph-b"></div>
+  <h2>Tabela B.1 · Percentual de reequilíbrio de 2026 para 2027</h2>
+  <p class="lead" id="b-caption"></p>
+  <div class="alert err" id="b-sn" hidden><b>Tabela bloqueada.</b> A Tabela B.1 não se aplica à prestadora optante pelo Simples Nacional. Altere o regime na aba Premissas para Lucro Presumido ou Lucro Real.</div>
+  <div id="b-content">
+    <div class="grid">
+      <div class="card wide">
+        <h3>Contrato em análise</h3>
+        <label class="f">Preço de 2026 da parcela a executar em 2027 (R$)<input type="number" step="0.01" data-k="pv26" data-min="0.01" data-max="1e13"></label>
+        <label class="f">%MAT do contrato (%)<small>aceita fração, por exemplo 12,5</small><input type="number" step="0.01" data-k="matC" data-min="0" data-max="100"></label>
+        <label class="f">Regime<select data-k="regime"><option value="LP">Lucro Presumido (cumulativo)</option><option value="LR">Lucro Real (não cumulativo)</option><option value="LRC">Lucro Real com receita cumulativa</option><option value="SN">Simples Nacional</option></select></label>
+        <label class="f">Base do ISS em 2027<select data-k="base"><option value="com">ISS inclui IBS/CBS</option><option value="sem">ISS exclui IBS/CBS</option></select></label>
+      </div>
+      <div class="card memo" id="b-contrato"></div>
+    </div>
+    <div class="kpi" id="b-kpi"></div>
+    <div class="row noprint">
+      <label class="f" style="grid-template-columns:auto 80px;margin:0">Passo (pontos)<input type="number" step="0.5" data-k="passo" data-min="0.1" data-max="50"></label>
+      <label class="f" style="grid-template-columns:auto 80px;margin:0">%MAT máximo<input type="number" step="1" data-k="matMax" data-min="1" data-max="100"></label>
+      <span class="sp"></span>
+      <button type="button" class="btn" data-exp="csv-b">CSV</button><button type="button" class="btn" data-exp="xlsx">Excel (.xlsx)</button><button type="button" class="btn" data-exp="pdf">PDF</button>
+    </div>
+    <div class="legend"><span><i style="background:var(--col)"></i>coluna aplicável ao contrato</span><span><i style="background:var(--hl)"></i>linha selecionada</span><span><i style="box-shadow:inset 0 0 0 2px var(--flip)"></i>primeira linha após a mudança de sinal</span><span>Clique em uma linha para ver a memória de cálculo.</span></div>
+    <div class="tw"><table class="t" id="tab-b1"></table></div>
+    <div class="small" id="b-limiares" style="margin-top:8px"></div>
+    <div class="card memo" id="b-memo" style="margin-top:16px"></div>
+    <div class="alert">A tabela pressupõe que o mesmo conjunto de aquisições seja elegível ao crédito em 2026 e em 2027. Se houver diferença relevante de alíquotas, de itens elegíveis ou de materiais consumidos do estoque de abertura, apure em reais os créditos de cada ano. A tabela mede apenas efeitos diretos e não substitui a pesquisa de mercado. A mesma variação não pode ser computada de novo em reajuste ou repactuação.</div>
+  </div>
+</section>
+
+<!-- ============ FATOR DE CORREÇÃO ============ -->
+<section class="tab" id="tab-fc">
+  <div class="print-head" id="ph-fc"></div>
+  <h2>Fator de correção (Fc)</h2>
+  <p class="lead">Use quando a alíquota definitiva da prestação for diferente da adotada na tabela. Fc multiplica o preço de 2027: %req novo = (1 + %req da tabela) × Fc − 1. Se a alíquota de compra dos insumos também mudar, o crédito é recalculado linha a linha.</p>
+  <div class="alert err" id="fc-sn" hidden>Simples Nacional: o fator de correção não se aplica.</div>
+  <div class="grid">
+    <div class="card wide">
+      <h3>Nova alíquota</h3>
+      <label class="f">IVA da tabela na prestação (%)<small>vem das Premissas</small><input type="text" id="fc-ivatab" readonly></label>
+      <label class="f">Novo IVA da prestação (%)<small>já considerados os redutores</small><input type="number" step="0.0001" data-k="ivaNovo" data-min="0" data-max="99"></label>
+      <label class="chk"><input type="checkbox" data-k="alterarCompra"> A alíquota de compra dos insumos também mudou</label>
+      <label class="f">Novo IVA nas compras (%)<input type="number" step="0.0001" data-k="ivaCompraNova" data-min="0" data-max="99"></label>
+    </div>
+    <div class="card">
+      <h3>Converter uma célula da tabela</h3>
+      <label class="f">%req da tabela (%)<input type="number" step="0.000001" data-k="celReq" data-min="-99" data-max="999"></label>
+      <label class="f">Coluna<select data-k="celBase"><option value="com">ISS inclui IBS/CBS</option><option value="sem">ISS exclui IBS/CBS</option></select></label>
+      <div class="derived" id="fc-cel"></div>
+    </div>
+  </div>
+  <div class="kpi" id="fc-kpi"></div>
+  <div class="row noprint"><h3 style="margin:0">Tabela B.1 ajustada</h3><span class="sp"></span><button type="button" class="btn" data-exp="csv-fc">CSV</button><button type="button" class="btn" data-exp="pdf">PDF</button></div>
+  <div class="tw"><table class="t" id="tab-fc1"></table></div>
+  <div class="small" style="margin-top:6px">Em cada célula: valor ajustado e, em cinza, o valor da tabela atual.</div>
+</section>
+
+<!-- ============ MANUAL ============ -->
+<section class="tab" id="tab-manual">
+  <h2>Manual</h2>
+  <p class="lead">Metodologia, uso e conferência com os números do voto.</p>
+  <div class="man">
+    <nav id="man-nav"><input type="search" id="man-q" placeholder="Buscar no manual…"></nav>
+    <div id="man-body">
+      <article id="m-visao" data-t="Visão geral"><h3>Visão geral</h3>
+        <p>O sistema reproduz, com parâmetros escolhidos pelo usuário, os dois referenciais do voto condutor do acórdão sobre os efeitos da reforma tributária nos contratos de serviços terceirizados:</p>
+        <ul><li><b>Apêndice A:</b> orçamento de contrato novo. Estima o crédito de IBS/CBS nas aquisições e forma o preço de venda de 2027.</li>
+        <li><b>Apêndice B (Tabela B.1):</b> percentual de reequilíbrio do preço de 2026 para 2027, por %MAT, regime de PIS/Cofins e tratamento do IBS/CBS na base do ISS.</li>
+        <li><b>Fator de correção:</b> atualiza a tabela se a alíquota definitiva for diferente da estimada.</li></ul>
+        <p>Com os valores padrão, o sistema reproduz as 404 células da Tabela B.1 do voto (0% a 100%, quatro colunas) e todos os exemplos numéricos dos apêndices. Veja a seção <a href="#m-conf">Conferência com o voto</a>.</p></article>
+      <article id="m-uso" data-t="Como escolher linha e coluna"><h3>Como escolher a linha e a coluna</h3>
+        <ol><li><b>Linha:</b> participação, no custo direto bruto, dos materiais e demais aquisições que geram crédito (%MAT). Inclui locações e serviços subcontratados elegíveis. Nos contratos com dedicação exclusiva de mão de obra, comece pelo módulo 5 da planilha da IN Seges/MP 5/2017 (Anexo VII-D).</li>
+        <li><b>Coluna:</b> regime de PIS/Cofins da <i>receita do serviço</i> em 2026 (cumulativo ou não cumulativo) e tratamento do IBS/CBS na base do ISS pelo município em 2027.</li>
+        <li>Multiplique o preço de 2026 da parcela a executar em 2027 pelo percentual. Positivo acrescenta; negativo deduz.</li></ol>
+        <p>Errar a identificação do regime pesa muito mais do que errar o %MAT. No voto, dobrar o %MAT de 10% para 20% muda o resultado em menos de 1 ponto percentual.</p></article>
+      <article id="m-fa" data-t="Fórmulas do Apêndice A crédito preço de venda"><h3>Fórmulas do Apêndice A</h3>
+        <div class="eq">Cr = CD × %MAT × (1 − ICMS) × IVA_compra / (1 + IVA_compra)
+S  = CD × K − Cr
+
+ISS inclui IBS/CBS na base:  PV = S × (1 + IVA_prestação) / (1 − ISS)
+ISS exclui IBS/CBS da base:  PV = S × [ 1/(1 − ISS) + IVA_prestação ]
+
+IVA_prestação = (CBS + IBS) × (1 − redutor)   [prestação elegível]</div>
+        <p>O IBS e a CBS são calculados "por fora". Por isso, o crédito extrai o tributo contido no gasto: IVA/(1 + IVA). O ICMS é excluído antes da extração. Se houver grupos relevantes de materiais com alíquota reduzida (por exemplo, Anexo VIII da LC 214/2025, com 60% de redução), calcule o crédito desses grupos em separado.</p></article>
+      <article id="m-fb" data-t="Fórmulas do Apêndice B reequilíbrio custo direto"><h3>Fórmulas do Apêndice B</h3>
+        <div class="eq">1) Custo direto implícito no preço de 2026 (PV26):
+   cumulativo:      CD = PV26 × (1 − ISS) × (1 − PIS) / K
+   não cumulativo:  CD = PV26 × (1 − ISS) × (1 − PIS) / [K − %MAT × (1 − ICMS) × PIS]
+2) Cr2027 = CD × %MAT × (1 − ICMS) × IVA_compra / (1 + IVA_compra)
+3) S2027  = CD × K − Cr2027
+4) PV2027 = S2027 × fator de saída do Apêndice A (com ou sem IBS/CBS na base do ISS)
+5) %req = PV2027 / PV26 − 1        Req = PV26 × %req</div>
+        <p>No não cumulativo, o preço de 2026 já incorporava o crédito de PIS/Cofins sobre os materiais (CD × %MAT × (1 − ICMS) × PIS). Por isso, esse termo aparece no denominador. O ISS é excluído da base do PIS/Cofins em 2026 (Tema 118 do STF), o que torna o reequilíbrio conservadoramente menor. Considera-se que a fase de teste do IBS/CBS em 2026 não acrescentou custo ao preço.</p>
+        <p>Fixados o regime e a base de saída, K e ICMS só afetam o resultado pela razão %MAT × (1 − ICMS)/K. Por isso, uma única tabela serve, com pequeno desvio, a várias margens e UFs. Com %MAT relevante, use os parâmetros do contrato.</p></article>
+      <article id="m-fc" data-t="Fator de correção Fc alíquota Senado"><h3>Fator de correção</h3>
+        <div class="eq">ISS inclui IBS/CBS:  Fc = (1 + IVA_novo) / (1 + IVA_tabela)
+ISS exclui IBS/CBS:  Fc = [1/(1 − ISS) + IVA_novo] / [1/(1 − ISS) + IVA_tabela]
+%req_novo = (1 + %req_tabela) × Fc − 1</div>
+        <p>Se a alíquota de compra dos insumos também mudar, o crédito muda e o ajuste passa a depender do %MAT de cada linha. Nesse caso, o sistema recalcula a linha inteira pelo Apêndice A, o que equivale a multiplicar Fc pela razão entre os saldos S (novo/antigo).</p></article>
+      <article id="m-lim" data-t="Premissas e limitações Simples estatais Sistema S"><h3>Premissas e limitações</h3>
+        <ul><li>As quatro colunas pressupõem prestação elegível ao redutor de compras governamentais. Fora dele (em regra, estatais e Sistema S), use a alíquota de saída cabível. O sistema permite desmarcar o redutor.</li>
+        <li>Não se aplica à optante pelo Simples Nacional. O sistema bloqueia a tabela nesse regime.</li>
+        <li>A contratada não recolhe CPRB em separado. O ISS é o único tributo "por dentro" em 2027.</li>
+        <li>Crédito integral das aquisições elegíveis, com o mesmo conjunto de aquisições em 2026 e 2027. Materiais do estoque de abertura podem gerar créditos maiores. Nesse sentido, a tabela é conservadora.</li>
+        <li>Efeitos indiretos (preços de fornecedores, margens, produtividade, repactuação de salários) não estão incluídos.</li>
+        <li>A base do ISS é matéria tributária municipal. Na dúvida, calcule as duas hipóteses e consulte a Fazenda.</li></ul></article>
+      <article id="m-lab" data-t="Laboratório exemplos do voto"><h3>Laboratório: exemplos do voto</h3>
+        <p>Carregue os exemplos do voto nas abas de cálculo. As premissas são restauradas para os valores do voto.</p>
+        <div class="row"><button type="button" class="btn" data-lab="a">Contrato novo de limpeza (Apêndice A)</button><button type="button" class="btn" data-lab="b">Limpeza com 10% de materiais (Apêndice B)</button><button type="button" class="btn" data-lab="fc">IVA da prestação de 9,52% (Fc)</button></div></article>
+      <article id="m-conf" data-t="Conferência com o voto autoverificação testes"><h3>Conferência com o voto</h3>
+        <p>O motor de cálculo é executado com as premissas do voto, independentemente do que estiver preenchido nas abas, e comparado aos valores publicados.</p>
+        <div class="memo ck" id="conf"></div></article>
+      <article id="m-ref" data-t="Referências"><h3>Referências</h3>
+        <ul><li>Voto condutor e acórdão no TC 021.739/2026-9 (Plenário), Relator Ministro Benjamin Zymler: Apêndice A (orçamento de novos contratos de serviços terceirizados) e Apêndice B (reequilíbrio de 2026 para 2027 pelo método da tabela única).</li>
+        <li>Acórdão 2.933/2026-Plenário: alíquota de referência de 11,3% e redutor de 44,2%.</li>
+        <li>Lei Complementar 214/2025, arts. 12, 27, 48, 348, 374 e 376. Lei Complementar 116/2003, art. 7º. Lei 14.133/2021, art. 23.</li></ul></article>
+    </div>
+  </div>
+</section>
+</main>
+<footer>Ferramenta independente de apoio, baseada no voto condutor do acórdão no TC 021.739/2026-9. Não é publicação oficial do TCU. Funciona offline e guarda os dados apenas neste navegador.</footer>
+
+<script>
+(function(){
+'use strict';
+
+/* ===================== MOTOR DE CÁLCULO ===================== */
+var Motor = (function(){
+  function fatorSaida(iss, ivaP, base){ return base === 'com' ? (1 + ivaP) / (1 - iss) : 1 / (1 - iss) + ivaP; }
+  function credito(CD, mat, icms, ivaC){ return CD * mat * (1 - icms) * ivaC / (1 + ivaC); }
+  // Apêndice A: o = {CD, mat, K, icms, ivaC, ivaP, iss}
+  function apendiceA(o){
+    var CDK = o.CD * o.K, Cr = credito(o.CD, o.mat, o.icms, o.ivaC), S = CDK - Cr;
+    var PVcom = S * fatorSaida(o.iss, o.ivaP, 'com'), PVsem = S * fatorSaida(o.iss, o.ivaP, 'sem');
+    return {CD:o.CD, CDK:CDK, Cr:Cr, S:S, PVcom:PVcom, PVsem:PVsem, dif:PVcom - PVsem};
+  }
+  // Apêndice B: o = {PV26, mat, nc, pis, K, icms, iss, ivaC, ivaP, base}
+  function reequilibrio(o){
+    var den = o.nc ? o.K - o.mat * (1 - o.icms) * o.pis : o.K;
+    var CD = o.PV26 * (1 - o.iss) * (1 - o.pis) / den;
+    var CDK = CD * o.K;
+    var crPis26 = o.nc ? CD * o.mat * (1 - o.icms) * o.pis : 0;
+    var Cr27 = credito(CD, o.mat, o.icms, o.ivaC);
+    var S27 = CDK - Cr27;
+    var fs = fatorSaida(o.iss, o.ivaP, o.base);
+    var PV27 = S27 * fs;
+    var req = PV27 / o.PV26 - 1;
+    return {CD:CD, CDK:CDK, crPis26:crPis26, Cr27:Cr27, S27:S27, fs:fs, PV27:PV27, req:req, Req:o.PV26 * req, den:den};
+  }
+  function limiar(o){
+    var f = function(m){ var x = {}; for (var k in o) x[k] = o[k]; x.mat = m; return reequilibrio(x).req; };
+    var a = f(0), b = f(1);
+    if (a === 0) return 0;
+    if (a * b > 0) return null;
+    var lo = 0, hi = 1;
+    for (var i = 0; i < 80; i++){ var mid = (lo + hi) / 2; if (f(lo) * f(mid) <= 0) hi = mid; else lo = mid; }
+    return (lo + hi) / 2;
+  }
+  function fc(ivaTab, ivaNovo, iss, base){ return fatorSaida(iss, ivaNovo, base) / fatorSaida(iss, ivaTab, base); }
+  return {fatorSaida:fatorSaida, credito:credito, apendiceA:apendiceA, reequilibrio:reequilibrio, limiar:limiar, fc:fc};
+})();
+
+var COLS = [
+  {nc:false, base:'com', nome:'Cumulativo (LP)', bas:'ISS com IVA'},
+  {nc:true,  base:'com', nome:'Não cumulativo (LR)', bas:'ISS com IVA'},
+  {nc:false, base:'sem', nome:'Cumulativo (LP)', bas:'ISS sem IVA'},
+  {nc:true,  base:'sem', nome:'Não cumulativo (LR)', bas:'ISS sem IVA'}
+];
+
+var DEF = {K:1.15, icms:18, iss:5, base:'com', regime:'LP', pisCum:3.65, pisNC:9.25, cbs:11.2, ibs:0.1,
+  elegivel:true, redutor:44.2, ivaSaida:11.3, passo:1, matMax:100, pv26:1000000, matC:10,
+  cdA:1000000, matA:10, passoA:5, ivaNovo:9.52, alterarCompra:false, ivaCompraNova:11.3, celReq:-3.59036, celBase:'com'};
+var PREMISSAS = ['K','icms','iss','base','regime','pisCum','pisNC','cbs','ibs','elegivel','redutor','ivaSaida'];
+
+// parâmetros normalizados (frações)
+function P(s){
+  var ivaC = (s.cbs + s.ibs) / 100;
+  return {K:s.K, icms:s.icms/100, iss:s.iss/100, ivaC:ivaC,
+    ivaP: s.elegivel ? ivaC * (1 - s.redutor/100) : s.ivaSaida/100,
+    pisCum:s.pisCum/100, pisNC:s.pisNC/100};
+}
+function calcCol(p, mat, col, PV26){
+  return Motor.reequilibrio({PV26:PV26 || 1, mat:mat, nc:col.nc, pis:col.nc ? p.pisNC : p.pisCum,
+    K:p.K, icms:p.icms, iss:p.iss, ivaC:p.ivaC, ivaP:p.ivaP, base:col.base});
+}
+function mats(passo, max){
+  var out = [], n = Math.floor(max / passo + 1e-9);
+  for (var i = 0; i <= n; i++) out.push(Math.round(i * passo * 1e6) / 1e6);
+  if (out[out.length-1] < max - 1e-9) out.push(max);
+  return out;
+}
+function tabelaB(s){
+  var p = P(s);
+  return mats(s.passo, s.matMax).map(function(m){
+    return {mat:m, cols:COLS.map(function(c){ return calcCol(p, m/100, c, 1); })};
+  });
+}
+function colIndex(s){ var nc = s.regime === 'LR'; return (s.base === 'com' ? 0 : 2) + (nc ? 1 : 0); }
+
+/* ===================== FORMATAÇÃO ===================== */
+var nf6 = new Intl.NumberFormat('pt-BR', {minimumFractionDigits:6, maximumFractionDigits:6});
+var nf4 = new Intl.NumberFormat('pt-BR', {minimumFractionDigits:4, maximumFractionDigits:4});
+var nf2 = new Intl.NumberFormat('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2});
+var nfm = function(v){ return new Intl.NumberFormat('pt-BR', {maximumFractionDigits:4}).format(v); };
+function sgn(v){ return v > 5e-13 ? '+' : (v < -5e-13 ? '−' : ''); }
+function fReq(v){ return sgn(v) + nf6.format(Math.abs(v * 100)) + '%'; }
+function fPct(v, f){ return (f || nf4).format(v * 100) + '%'; }
+function fBRL(v){ return (v < 0 ? '−' : '') + 'R$ ' + nf2.format(Math.abs(v)); }
+function cls(v){ return v > 5e-13 ? 'pos' : (v < -5e-13 ? 'neg' : ''); }
+function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function $(id){ return document.getElementById(id); }
+
+/* ===================== ESTADO ===================== */
+var LS = 'tabelaB1.v1.';
+function lsGet(k){ try { return JSON.parse(localStorage.getItem(LS + k)); } catch(e){ return null; } }
+function lsSet(k, v){ try { localStorage.setItem(LS + k, JSON.stringify(v)); } catch(e){} }
+var S = Object.assign({}, DEF, lsGet('state') || {});
+var selMat = null;
+
+function bindAll(){
+  document.querySelectorAll('[data-k]').forEach(function(el){
+    var ev = (el.tagName === 'SELECT' || el.type === 'checkbox') ? 'change' : 'input';
+    el.addEventListener(ev, function(){
+      var k = el.dataset.k, v;
+      if (el.type === 'checkbox') v = el.checked;
+      else if (el.type === 'number'){
+        v = parseFloat(el.value);
+        var mn = parseFloat(el.dataset.min), mx = parseFloat(el.dataset.max);
+        if (!isFinite(v) || (isFinite(mn) && v < mn) || (isFinite(mx) && v > mx)){
+          el.classList.add('bad');
+          $('errs').textContent = 'Valor inválido em "' + labelOf(el) + '": informe um número entre ' + nfm(mn) + ' e ' + nfm(mx) + '.';
+          return;
+        }
+        el.classList.remove('bad');
+        $('errs').textContent = '';
+      } else v = el.value;
+      S[k] = v;
+      syncInputs(el);
+      render();
+    });
+  });
+}
+function labelOf(el){ var l = el.closest('label'); return l ? l.childNodes[0].textContent.trim() : el.dataset.k; }
+function syncInputs(except){
+  document.querySelectorAll('[data-k]').forEach(function(el){
+    if (el === except) return;
+    var v = S[el.dataset.k];
+    if (el.type === 'checkbox') el.checked = !!v;
+    else if (document.activeElement !== el || el.tagName === 'SELECT') el.value = v;
+    el.classList.remove('bad');
+  });
+}
+
+/* ===================== RENDER ===================== */
+function render(){
+  lsSet('state', S);
+  var p = P(S), sn = S.regime === 'SN';
+  $('d-ivac').textContent = fPct(p.ivaC);
+  $('d-ivap').textContent = fPct(p.ivaP);
+  $('sn-alert').hidden = !sn;
+  $('red-alert').hidden = S.elegivel;
+  $('a-sn').hidden = !sn; $('b-sn').hidden = !sn; $('fc-sn').hidden = !sn;
+  $('b-content').hidden = sn;
+  var dif = PREMISSAS.filter(function(k){ return k !== 'regime' && k !== 'base' && S[k] !== DEF[k]; });
+  $('diverge').hidden = !dif.length;
+  if (dif.length) $('diverge').textContent = 'Premissas diferentes das do voto: ' + dif.join(', ') + '. Os resultados não correspondem mais à Tabela B.1 publicada.';
+  renderA(p); renderB(p); renderFc(p); printHeads(p);
+}
+
+function premTxt(p){
+  return 'K = ' + nfm(S.K) + '; ICMS ' + nfm(S.icms) + '%; ISS ' + nfm(S.iss) + '%; PIS/Cofins ' + nfm(S.pisCum) + '% (cumulativo) e ' + nfm(S.pisNC) +
+    '% (não cumulativo); IVA nas compras ' + fPct(p.ivaC) + '; IVA na prestação ' + fPct(p.ivaP) + (S.elegivel ? ' (redutor de ' + nfm(S.redutor) + '%)' : ' (sem redutor)') + '.';
+}
+function printHeads(p){
+  var t = 'Premissas: ' + premTxt(p) + ' Gerado em ' + new Date().toLocaleString('pt-BR') + '.';
+  ['ph-a','ph-b','ph-fc'].forEach(function(id){ $(id).textContent = t; });
+}
+
+function renderA(p){
+  var r = Motor.apendiceA({CD:S.cdA, mat:S.matA/100, K:p.K, icms:p.icms, ivaC:p.ivaC, ivaP:p.ivaP, iss:p.iss});
+  $('a-memo').innerHTML = '<h3>Memória de cálculo</h3><table>' +
+    '<tr><td>CD × K = ' + fBRL(S.cdA) + ' × ' + nfm(S.K) + '</td><td>' + fBRL(r.CDK) + '</td></tr>' +
+    '<tr><td>Cr = CD × %MAT × (1 − ICMS) × IVA/(1 + IVA)<br><code>' + fBRL(S.cdA) + ' × ' + nfm(S.matA) + '% × ' + nfm(100 - S.icms) + '% × ' + fPct(p.ivaC) + '/(1 + ' + fPct(p.ivaC) + ')</code></td><td>' + fBRL(r.Cr) + '</td></tr>' +
+    '<tr><td>Saldo S = CD × K − Cr</td><td>' + fBRL(r.S) + '</td></tr>' +
+    '<tr><td>PV (ISS inclui IBS/CBS) = S × (1 + ' + fPct(p.ivaP) + ')/(1 − ' + nfm(S.iss) + '%)</td><td><b>' + fBRL(r.PVcom) + '</b></td></tr>' +
+    '<tr><td>PV (ISS exclui IBS/CBS) = S × [1/(1 − ' + nfm(S.iss) + '%) + ' + fPct(p.ivaP) + ']</td><td><b>' + fBRL(r.PVsem) + '</b></td></tr>' +
+    '<tr><td>Diferença entre as hipóteses</td><td>' + fBRL(r.dif) + ' (' + fPct(r.dif / r.PVcom, nf2) + ')</td></tr></table>';
+  var apl = S.base === 'com' ? r.PVcom : r.PVsem;
+  $('a-kpi').innerHTML =
+    '<div><span>Crédito estimado (Cr)</span><b>' + fBRL(r.Cr) + '</b></div>' +
+    '<div><span>Preço de venda na hipótese selecionada</span><b>' + fBRL(apl) + '</b></div>' +
+    '<div><span>Preço ÷ custo direto</span><b>' + nf4.format(apl / S.cdA) + '</b></div>';
+  var rows = mats(S.passoA, 100).map(function(m){
+    var x = Motor.apendiceA({CD:S.cdA, mat:m/100, K:p.K, icms:p.icms, ivaC:p.ivaC, ivaP:p.ivaP, iss:p.iss});
+    return '<tr' + (Math.abs(m - S.matA) < 1e-9 ? ' class="sel"' : '') + '><th>' + nfm(m) + '%</th><td>' + fBRL(x.Cr) + '</td><td>' + fBRL(x.S) +
+      '</td><td' + (S.base === 'com' ? ' class="aplic"' : '') + '>' + fBRL(x.PVcom) + '</td><td' + (S.base === 'sem' ? ' class="aplic"' : '') + '>' + fBRL(x.PVsem) +
+      '</td><td>' + fBRL(x.dif) + '</td></tr>';
+  }).join('');
+  $('tab-a1').innerHTML = '<thead><tr><th>%MAT</th><th>Crédito Cr</th><th>Saldo CD×K − Cr</th><th>PV · ISS com IVA</th><th>PV · ISS sem IVA</th><th>Diferença</th></tr></thead><tbody>' + rows + '</tbody>';
+}
+
+function renderB(p){
+  if (S.regime === 'SN') return;
+  var ci = colIndex(S);
+  $('b-caption').textContent = 'Materiais de 0% a ' + nfm(S.matMax) + '% do CD. Percentuais sobre o preço de 2026. PIS/Cofins da receita em 2026: ' + nfm(S.pisCum) +
+    '% no regime cumulativo (LP) e ' + nfm(S.pisNC) + '% no não cumulativo (LR). ' + (S.elegivel ? 'Saída elegível ao redutor de ' + nfm(S.redutor) + '% em 2027. ' : 'Saída sem redutor, com IVA de ' + nfm(S.ivaSaida) + '%. ') +
+    'K = ' + nfm(S.K) + ', ICMS médio de ' + nfm(S.icms) + '% e ISS de ' + nfm(S.iss) + '%.';
+  var rows = tabelaB(S), prev = null;
+  var body = rows.map(function(r){
+    var tds = r.cols.map(function(x, j){
+      var c = cls(x.req) + (j === ci ? ' aplic' : '');
+      if (prev && Math.sign(prev.cols[j].req) !== Math.sign(x.req) && Math.abs(x.req) > 5e-13) c += ' flip';
+      return '<td class="' + c + '">' + fReq(x.req) + '</td>';
+    }).join('');
+    prev = r;
+    return '<tr data-mat="' + r.mat + '"' + (selMat !== null && Math.abs(selMat - r.mat) < 1e-9 ? ' class="sel"' : '') + '><th>' + nfm(r.mat) + '%</th>' + tds + '</tr>';
+  }).join('');
+  var hd = COLS.map(function(c, j){ return '<th' + (j === ci ? ' class="aplic"' : '') + '>%req ' + (c.nc ? 'LR' : 'LP') + '</th>'; }).join('');
+  var hd2 = COLS.map(function(c, j){ return '<th' + (j === ci ? ' class="aplic"' : '') + ' style="font-weight:400;font-size:12px">' + c.bas + '</th>'; }).join('');
+  $('tab-b1').innerHTML = '<thead><tr><th rowspan="2">%MAT</th>' + hd + '</tr><tr>' + hd2 + '</tr></thead><tbody>' + body + '</tbody>';
+
+  $('b-limiares').innerHTML = COLS.map(function(c){
+    var L = Motor.limiar({PV26:1, nc:c.nc, pis:c.nc ? p.pisNC : p.pisCum, K:p.K, icms:p.icms, iss:p.iss, ivaC:p.ivaC, ivaP:p.ivaP, base:c.base});
+    var r0 = calcCol(p, 0, c, 1).req;
+    return '<b>' + (c.nc ? 'LR' : 'LP') + ' · ' + c.bas + ':</b> ' + (L === null ? (r0 < 0 ? 'redução em todas as linhas' : 'aumento em todas as linhas') : 'muda de sinal em %MAT = ' + nf4.format(L * 100) + '%');
+  }).join(' · ');
+
+  // contrato
+  var col = COLS[ci], x = calcCol(p, S.matC / 100, col, S.pv26);
+  var outra = calcCol(p, S.matC / 100, COLS[ci ^ 2], S.pv26);
+  $('b-contrato').innerHTML = '<h3>Resultado do contrato · ' + (col.nc ? 'não cumulativo (LR)' : 'cumulativo (' + (S.regime === 'LRC' ? 'LR com receita cumulativa' : 'LP') + ')') + ' · ' + col.bas + '</h3>' + memoTable(x, col, S.matC / 100, S.pv26, p);
+  $('b-kpi').innerHTML =
+    '<div><span>Percentual de reequilíbrio</span><b class="' + cls(x.req) + '">' + fReq(x.req) + '</b></div>' +
+    '<div><span>Valor a ' + (x.Req >= 0 ? 'acrescentar' : 'deduzir') + ' (Req)</span><b class="' + cls(x.req) + '">' + fBRL(x.Req) + '</b></div>' +
+    '<div><span>Preço de 2027</span><b>' + fBRL(x.PV27) + '</b></div>' +
+    '<div><span>Na outra hipótese de base do ISS</span><b class="' + cls(outra.req) + '">' + fReq(outra.req) + '</b></div>';
+  renderMemo(p);
+}
+
+function memoTable(x, col, mat, PV26, p){
+  var pis = col.nc ? p.pisNC : p.pisCum;
+  var h = '<table>' +
+    '<tr><td>Preço de 2026 (PV26)</td><td>' + fBRL(PV26) + '</td></tr>' +
+    '<tr><td>CD = PV26 × (1 − ' + nfm(S.iss) + '%) × (1 − ' + fPct(pis, nf2) + ') / ' + (col.nc ? '[K − %MAT × (1 − ICMS) × PIS] = ' + nf6.format(x.den) : 'K') + '</td><td>' + fBRL(x.CD) + '</td></tr>' +
+    '<tr><td>CD × K</td><td>' + fBRL(x.CDK) + '</td></tr>';
+  if (col.nc) h += '<tr><td>Crédito de PIS/Cofins já embutido em 2026 = CD × %MAT × (1 − ICMS) × PIS</td><td>' + fBRL(x.crPis26) + '</td></tr>';
+  h += '<tr><td>Cr2027 = CD × ' + nfm(mat * 100) + '% × (1 − ' + nfm(S.icms) + '%) × ' + fPct(p.ivaC) + '/(1 + ' + fPct(p.ivaC) + ')</td><td>' + fBRL(x.Cr27) + '</td></tr>' +
+    '<tr><td>S2027 = CD × K − Cr2027</td><td>' + fBRL(x.S27) + '</td></tr>' +
+    '<tr><td>Fator de saída (' + col.bas + ') = ' + nf6.format(x.fs) + '</td><td></td></tr>' +
+    '<tr><td>PV2027 = S2027 × fator de saída</td><td>' + fBRL(x.PV27) + '</td></tr>' +
+    '<tr><td><b>%req = PV2027 / PV26 − 1</b></td><td><b class="' + cls(x.req) + '">' + fReq(x.req) + '</b></td></tr>' +
+    '<tr><td>Req = PV26 × %req</td><td class="' + cls(x.req) + '">' + fBRL(x.Req) + '</td></tr></table>';
+  return h;
+}
+function renderMemo(p){
+  var box = $('b-memo');
+  if (selMat === null){ box.innerHTML = '<h3>Memória de cálculo da linha</h3><p class="small">Clique em uma linha da tabela. A memória usa o preço de 2026 informado no contrato (' + fBRL(S.pv26) + ').</p>'; return; }
+  box.innerHTML = '<h3>Memória de cálculo · %MAT = ' + nfm(selMat) + '% · PV26 = ' + fBRL(S.pv26) + '</h3><div class="grid">' +
+    COLS.map(function(c){ return '<div><b>' + (c.nc ? 'Não cumulativo (LR)' : 'Cumulativo (LP)') + ' · ' + c.bas + '</b>' + memoTable(calcCol(p, selMat / 100, c, S.pv26), c, selMat / 100, S.pv26, p) + '</div>'; }).join('') + '</div>';
+}
+
+function fcData(p){
+  var ivaNovo = S.ivaNovo / 100;
+  var fcs = {com:Motor.fc(p.ivaP, ivaNovo, p.iss, 'com'), sem:Motor.fc(p.ivaP, ivaNovo, p.iss, 'sem')};
+  var p2 = Object.assign({}, p, {ivaP:ivaNovo});
+  if (S.alterarCompra) p2.ivaC = S.ivaCompraNova / 100;
+  var rows = mats(S.passo, S.matMax).map(function(m){
+    return {mat:m, cols:COLS.map(function(c){
+      var t = calcCol(p, m/100, c, 1), n = calcCol(p2, m/100, c, 1);
+      var viaFc = (1 + t.req) * fcs[c.base] - 1;
+      return {tab:t.req, novo:S.alterarCompra ? n.req : viaFc, fator:(1 + n.req) / (1 + t.req)};
+    })};
+  });
+  return {fcs:fcs, rows:rows};
+}
+function renderFc(p){
+  $('fc-ivatab').value = nf4.format(p.ivaP * 100);
+  if (S.regime === 'SN'){ $('tab-fc1').innerHTML = ''; $('fc-kpi').innerHTML = ''; $('fc-cel').innerHTML = ''; return; }
+  var d = fcData(p);
+  $('fc-kpi').innerHTML = '<div><span>Fc · ISS inclui IBS/CBS</span><b>' + nf6.format(d.fcs.com) + '</b></div><div><span>Fc · ISS exclui IBS/CBS</span><b>' + nf6.format(d.fcs.sem) + '</b></div>' +
+    '<div><span>Método</span><b style="font-size:14px">' + (S.alterarCompra ? 'Recalculado linha a linha (Fc × razão dos saldos)' : 'Fc aplicado à tabela') + '</b></div>';
+  var nv = (1 + S.celReq / 100) * d.fcs[S.celBase] - 1;
+  $('fc-cel').innerHTML = '<span>Fc aplicado</span><b>' + nf6.format(d.fcs[S.celBase]) + '</b><span>%req ajustado</span><b class="' + cls(nv) + '">' + fReq(nv) + '</b>';
+  var ci = colIndex(S);
+  $('tab-fc1').innerHTML = '<thead><tr><th>%MAT</th>' + COLS.map(function(c, j){ return '<th' + (j === ci ? ' class="aplic"' : '') + '>' + (c.nc ? 'LR' : 'LP') + ' · ' + c.bas + '</th>'; }).join('') + '</tr></thead><tbody>' +
+    d.rows.map(function(r){
+      return '<tr><th>' + nfm(r.mat) + '%</th>' + r.cols.map(function(x, j){
+        return '<td class="' + (j === ci ? 'aplic' : '') + '" title="fator efetivo ' + nf6.format(x.fator) + '"><span class="' + cls(x.novo) + '">' + fReq(x.novo) + '</span><br><span class="small">' + fReq(x.tab) + '</span></td>';
+      }).join('') + '</tr>';
+    }).join('') + '</tbody>';
+}
+
+/* ===================== CONFERÊNCIA COM O VOTO ===================== */
+function conferencia(){
+  var p = P(DEF), out = [];
+  function chk(desc, calc, ref, tol, fmt){ out.push({desc:desc, calc:calc, ref:ref, ok:Math.abs(calc - ref) <= tol, fmt:fmt}); }
+  var a = Motor.apendiceA({CD:1e6, mat:0.10, K:1.15, icms:0.18, ivaC:p.ivaC, ivaP:p.ivaP, iss:0.05});
+  chk('A · crédito Cr', a.Cr, 8325.25, 0.005, fBRL);
+  chk('A · CD × K − Cr', a.S, 1141674.75, 0.005, fBRL);
+  chk('A · PV com IBS/CBS na base do ISS', a.PVcom, 1277538.86, 0.005, fBRL);
+  chk('A · diferença entre as bases do ISS', a.dif, 3788.80, 0.005, fBRL);
+  var lp = function(b){ return calcCol(p, 0.10, b ? COLS[0] : COLS[2], 1e6); };
+  var lr = function(b){ return calcCol(p, 0.10, b ? COLS[1] : COLS[3], 1e6); };
+  chk('B · LP 10% · CD × K', lp(1).CDK, 915325.00, 0.005, fBRL);
+  chk('B · LP 10% · custo direto', lp(1).CD, 795934.78, 0.005, fBRL);
+  chk('B · LP 10% · crédito de 2027', lp(1).Cr27, 6626.35, 0.005, fBRL);
+  chk('B · LP 10% · subtotal líquido', lp(1).S27, 908698.65, 0.005, fBRL);
+  chk('B · LP 10% · PV2027 com IVA na base do ISS', lp(1).PV27, 1016837.61, 0.005, fBRL);
+  chk('B · LP 10% · PV2027 sem IVA na base do ISS', lp(0).PV27, 1013821.98, 0.005, fBRL);
+  chk('B · LR 10% · CD × K', lr(1).CDK, 867849.03, 0.005, fBRL);
+  chk('B · LR 10% · custo direto', lr(1).CD, 754651.33, 0.005, fBRL);
+  chk('B · LR 10% · crédito de PIS/Cofins de 2026', lr(1).crPis26, 5724.03, 0.005, fBRL);
+  chk('B · LR 10% · crédito de 2027', lr(1).Cr27, 6282.66, 0.005, fBRL);
+  chk('B · LR 10% · PV2027 com IVA na base do ISS', lr(1).PV27, 964096.40, 0.005, fBRL);
+  chk('B · LR 10% · PV2027 sem IVA na base do ISS', lr(0).PV27, 961237.18, 0.005, fBRL);
+  var cel = [[0,[2.425253,-3.527850,2.121490,-3.813957]],[10,[1.683761,-3.590360,1.382198,-3.876282]],[33,[-0.021670,-3.737334,-0.318176,-4.022820]],[50,[-1.282206,-3.848930,-1.574973,-4.134086]],[100,[-4.989665,-4.192684,-5.271437,-4.476820]]];
+  cel.forEach(function(r){ COLS.forEach(function(c, j){ chk('Tabela B.1 · ' + r[0] + '% · ' + (c.nc ? 'LR' : 'LP') + ' ' + c.bas, calcCol(p, r[0]/100, c, 1).req, r[1][j]/100, 6e-9, fReq); }); });
+  var L = function(c){ return Motor.limiar({PV26:1, nc:false, pis:p.pisCum, K:p.K, icms:p.icms, iss:p.iss, ivaC:p.ivaC, ivaP:p.ivaP, base:c}); };
+  chk('Limiar de sinal LP · ISS com IVA', L('com'), 0.327078, 5e-7, function(v){ return nf4.format(v*100) + '%'; });
+  chk('Limiar de sinal LP · ISS sem IVA', L('sem'), 0.286962, 5e-7, function(v){ return nf4.format(v*100) + '%'; });
+  var sens = function(k, ic, j){ var q = Object.assign({}, p, {K:k, icms:ic}); return calcCol(q, 0.10, COLS[j], 1).req; };
+  chk('Sensibilidade · K = 1,05 · LP', sens(1.05, 0.18, 0), 0.016131, 5e-7, fReq);
+  chk('Sensibilidade · K = 1,20 · LP', sens(1.20, 0.18, 0), 0.017147, 5e-7, fReq);
+  chk('Sensibilidade · K = 1,05 · LR', sens(1.05, 0.18, 1), -0.035964, 5e-7, fReq);
+  chk('Sensibilidade · K = 1,20 · LR', sens(1.20, 0.18, 1), -0.035877, 5e-7, fReq);
+  chk('Sensibilidade · ICMS 17% · LP', sens(1.15, 0.17, 0), 0.016747, 5e-7, fReq);
+  chk('Sensibilidade · ICMS 22% · LP', sens(1.15, 0.22, 0), 0.017199, 5e-7, fReq);
+  chk('Fc · 9,52% · ISS com IVA', Motor.fc(p.ivaP, 0.0952, 0.05, 'com'), 1.030239, 5e-7, nf6.format);
+  chk('Fc · 9,52% · ISS sem IVA', Motor.fc(p.ivaP, 0.0952, 0.05, 'sem'), 1.028813, 5e-7, nf6.format);
+  chk('Fc · LR 10% passa a −0,68%', (1 + calcCol(p, 0.10, COLS[1], 1).req) * Motor.fc(p.ivaP, 0.0952, 0.05, 'com') - 1, -0.0068, 5e-5, fReq);
+  return out;
+}
+function renderConf(){
+  var c = conferencia(), ok = c.filter(function(x){ return x.ok; }).length;
+  $('conf').innerHTML = '<p><b>' + ok + ' de ' + c.length + '</b> conferências conferem com o voto.</p><table><tr><td><b>Item</b></td><td><b>Calculado</b></td><td><b>Voto</b></td><td></td></tr>' +
+    c.map(function(x){ return '<tr><td>' + esc(x.desc) + '</td><td>' + x.fmt(x.calc) + '</td><td>' + x.fmt(x.ref) + '</td><td class="' + (x.ok ? 'ok">✓' : 'no">✗') + '</td></tr>'; }).join('') + '</table>' +
+    '<p class="small">O valor de 50% foi confirmado no próprio voto (redução de 1,2822% na sistemática cumulativa com IBS/CBS na base do ISS).</p>';
+}
+
+/* ===================== EXPORTAÇÃO ===================== */
+function csvNum(v, d){ return v.toFixed(d).replace('.', ','); }
+function csvB(){
+  var L = ['Tabela B.1 - Percentual de reequilibrio 2026-2027', 'Premissas: ' + premTxt(P(S)), '',
+    '%MAT;%req LP ISS com IVA;%req LR ISS com IVA;%req LP ISS sem IVA;%req LR ISS sem IVA'];
+  tabelaB(S).forEach(function(r){ L.push(csvNum(r.mat, 4) + ';' + r.cols.map(function(x){ return csvNum(x.req * 100, 6); }).join(';')); });
+  return '\ufeff' + L.join('\r\n');
+}
+function csvA(){
+  var p = P(S), L = ['Tabela A.1 - Preco de venda por %MAT (CD = ' + csvNum(S.cdA, 2) + ')', 'Premissas: ' + premTxt(p), '', '%MAT;Credito Cr;Saldo;PV ISS com IVA;PV ISS sem IVA;Diferenca'];
+  mats(S.passoA, 100).forEach(function(m){
+    var x = Motor.apendiceA({CD:S.cdA, mat:m/100, K:p.K, icms:p.icms, ivaC:p.ivaC, ivaP:p.ivaP, iss:p.iss});
+    L.push([csvNum(m, 4), csvNum(x.Cr, 2), csvNum(x.S, 2), csvNum(x.PVcom, 2), csvNum(x.PVsem, 2), csvNum(x.dif, 2)].join(';'));
+  });
+  return '\ufeff' + L.join('\r\n');
+}
+function csvFc(){
+  var d = fcData(P(S)), L = ['Tabela B.1 ajustada - novo IVA da prestacao ' + csvNum(S.ivaNovo, 4) + '%', 'Fc com;' + csvNum(d.fcs.com, 6) + ';Fc sem;' + csvNum(d.fcs.sem, 6), '',
+    '%MAT;LP com (tabela);LP com (novo);LR com (tabela);LR com (novo);LP sem (tabela);LP sem (novo);LR sem (tabela);LR sem (novo)'];
+  d.rows.forEach(function(r){ L.push(csvNum(r.mat, 4) + ';' + r.cols.map(function(x){ return csvNum(x.tab * 100, 6) + ';' + csvNum(x.novo * 100, 6); }).join(';')); });
+  return '\ufeff' + L.join('\r\n');
+}
+function utf8(s){
+  if (typeof TextEncoder !== 'undefined') return new TextEncoder().encode(s);
+  var u = unescape(encodeURIComponent(s)), a = new Uint8Array(u.length);
+  for (var i = 0; i < u.length; i++) a[i] = u.charCodeAt(i);
+  return a;
+}
+var CRC;
+function crc32(b){
+  if (!CRC){ CRC = new Uint32Array(256); for (var n = 0; n < 256; n++){ var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; CRC[n] = c >>> 0; } }
+  var x = 0xFFFFFFFF; for (var i = 0; i < b.length; i++) x = CRC[(x ^ b[i]) & 255] ^ (x >>> 8);
+  return (x ^ 0xFFFFFFFF) >>> 0;
+}
+function zip(files){
+  var parts = [], central = [], off = 0;
+  function le(n, v){ var a = new Uint8Array(n); for (var i = 0; i < n; i++) a[i] = (v >>> (8 * i)) & 255; return a; }
+  function cat(arr){ var len = arr.reduce(function(s, a){ return s + a.length; }, 0), o = new Uint8Array(len), p = 0; arr.forEach(function(a){ o.set(a, p); p += a.length; }); return o; }
+  files.forEach(function(f){
+    var name = utf8(f.name), data = utf8(f.data), crc = crc32(data);
+    var loc = cat([le(4,0x04034b50), le(2,20), le(2,0x0800), le(2,0), le(2,0), le(2,0x21), le(4,crc), le(4,data.length), le(4,data.length), le(2,name.length), le(2,0), name, data]);
+    central.push(cat([le(4,0x02014b50), le(2,20), le(2,20), le(2,0x0800), le(2,0), le(2,0), le(2,0x21), le(4,crc), le(4,data.length), le(4,data.length), le(2,name.length), le(2,0), le(2,0), le(2,0), le(2,0), le(4,0), le(4,off), name]));
+    parts.push(loc); off += loc.length;
+  });
+  var cd = cat(central);
+  return cat(parts.concat([cd, cat([le(4,0x06054b50), le(2,0), le(2,0), le(2,files.length), le(2,files.length), le(4,cd.length), le(4,off), le(2,0)])]));
+}
+function xesc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function colL(i){ var s = ''; i++; while (i > 0){ var m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; }
+// cell: string | {v:number, s:styleId}
+function sheetXml(rows, widths){
+  var x = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">';
+  if (widths) x += '<cols>' + widths.map(function(w, i){ return '<col min="' + (i+1) + '" max="' + (i+1) + '" width="' + w + '" customWidth="1"/>'; }).join('') + '</cols>';
+  x += '<sheetData>';
+  rows.forEach(function(r, ri){
+    x += '<row r="' + (ri + 1) + '">';
+    r.forEach(function(c, ci){
+      if (c === null || c === undefined || c === '') return;
+      var ref = colL(ci) + (ri + 1);
+      if (typeof c === 'object') x += '<c r="' + ref + '" s="' + c.s + '"><v>' + c.v + '</v></c>';
+      else x += '<c r="' + ref + '" t="inlineStr"' + (r.bold ? ' s="2"' : '') + '><is><t>' + xesc(c) + '</t></is></c>';
+    });
+    x += '</row>';
+  });
+  return x + '</sheetData></worksheet>';
+}
+function xlsxFiles(){
+  var p = P(S), sheets = [];
+  if (S.regime !== 'SN'){
+    var rb = [['Tabela B.1 — Percentual de reequilíbrio de 2026 para 2027'], ['Premissas: ' + premTxt(p)], []];
+    var h = ['%MAT', '%req LP · ISS com IVA', '%req LR · ISS com IVA', '%req LP · ISS sem IVA', '%req LR · ISS sem IVA']; h.bold = true; rb.push(h);
+    tabelaB(S).forEach(function(r){ rb.push([{v:r.mat/100, s:4}].concat(r.cols.map(function(x){ return {v:x.req, s:1}; }))); });
+    sheets.push({name:'Tabela B.1', xml:sheetXml(rb, [10, 22, 22, 22, 22])});
+  }
+  var ra = [['Tabela A.1 — Preço de venda por %MAT (Apêndice A)'], ['CD (R$)', {v:S.cdA, s:3}], ['Premissas: ' + premTxt(p)], []];
+  var ha = ['%MAT', 'Crédito Cr (R$)', 'Saldo CD×K − Cr (R$)', 'PV · ISS com IVA (R$)', 'PV · ISS sem IVA (R$)', 'Diferença (R$)']; ha.bold = true; ra.push(ha);
+  mats(S.passoA, 100).forEach(function(m){
+    var x = Motor.apendiceA({CD:S.cdA, mat:m/100, K:p.K, icms:p.icms, ivaC:p.ivaC, ivaP:p.ivaP, iss:p.iss});
+    ra.push([{v:m/100, s:4}, {v:x.Cr, s:3}, {v:x.S, s:3}, {v:x.PVcom, s:3}, {v:x.PVsem, s:3}, {v:x.dif, s:3}]);
+  });
+  sheets.push({name:'Tabela A.1', xml:sheetXml(ra, [10, 18, 22, 22, 22, 16])});
+  var rp = [['Parâmetro', 'Valor']]; rp[0].bold = true;
+  [['Fator K', S.K], ['ICMS médio (%)', S.icms], ['ISS (%)', S.iss], ['Base do ISS', S.base === 'com' ? 'inclui IBS/CBS' : 'exclui IBS/CBS'],
+   ['Regime', {LP:'Lucro Presumido', LR:'Lucro Real não cumulativo', LRC:'Lucro Real cumulativo', SN:'Simples Nacional'}[S.regime]],
+   ['PIS/Cofins cumulativo (%)', S.pisCum], ['PIS/Cofins não cumulativo (%)', S.pisNC], ['CBS (%)', S.cbs], ['IBS (%)', S.ibs],
+   ['Redutor governamental', S.elegivel ? S.redutor + '%' : 'não aplicável'], ['IVA nas compras (%)', p.ivaC * 100], ['IVA na prestação (%)', p.ivaP * 100],
+   ['Fonte', 'Voto condutor do acórdão no TC 021.739/2026-9, Apêndices A e B']].forEach(function(r){
+    rp.push([r[0], typeof r[1] === 'number' ? {v:r[1], s:0} : r[1]]);
+  });
+  sheets.push({name:'Premissas', xml:sheetXml(rp, [32, 60])});
+
+  var files = [];
+  files.push({name:'[Content_Types].xml', data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+    sheets.map(function(s, i){ return '<Override PartName="/xl/worksheets/sheet' + (i+1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'; }).join('') + '</Types>'});
+  files.push({name:'_rels/.rels', data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'});
+  files.push({name:'xl/workbook.xml', data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' +
+    sheets.map(function(s, i){ return '<sheet name="' + xesc(s.name) + '" sheetId="' + (i+1) + '" r:id="rId' + (i+1) + '"/>'; }).join('') + '</sheets></workbook>'});
+  files.push({name:'xl/_rels/workbook.xml.rels', data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    sheets.map(function(s, i){ return '<Relationship Id="rId' + (i+1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i+1) + '.xml"/>'; }).join('') +
+    '<Relationship Id="rId' + (sheets.length + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'});
+  files.push({name:'xl/styles.xml', data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="+0.000000%;-0.000000%;0.000000%"/><numFmt numFmtId="165" formatCode="#,##0.00"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="10" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'});
+  sheets.forEach(function(s, i){ files.push({name:'xl/worksheets/sheet' + (i+1) + '.xml', data:s.xml}); });
+  return files;
+}
+function download(name, data, type){
+  try {
+    var blob = new Blob([data], {type:type}), url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+  } catch(e){ alert('Não foi possível gerar o arquivo neste ambiente.'); }
+}
+function exportar(kind){
+  if (kind === 'csv-b') download('Tabela_B1_reequilibrio.csv', csvB(), 'text/csv;charset=utf-8');
+  else if (kind === 'csv-a') download('Tabela_A1_preco_venda.csv', csvA(), 'text/csv;charset=utf-8');
+  else if (kind === 'csv-fc') download('Tabela_B1_ajustada_Fc.csv', csvFc(), 'text/csv;charset=utf-8');
+  else if (kind === 'xlsx') download('Tabelas_Apendices_A_B.xlsx', zip(xlsxFiles()), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+  else if (kind === 'pdf') window.print();
+}
+
+/* ===================== UI GERAL ===================== */
+function setTab(t){
+  document.querySelectorAll('#tabs button').forEach(function(b){ b.classList.toggle('on', b.dataset.tab === t); });
+  document.querySelectorAll('section.tab').forEach(function(s){ s.classList.toggle('on', s.id === 'tab-' + t); });
+  lsSet('tab', t);
+}
+function refreshSets(){
+  var sets = lsGet('sets') || {}, sel = $('set-list');
+  sel.innerHTML = '<option value="">Conjuntos salvos…</option>' + Object.keys(sets).sort().map(function(n){ return '<option>' + esc(n) + '</option>'; }).join('');
+}
+function initSplash(done){
+  var svg = $('sp-svg'), ns = 'http://www.w3.org/2000/svg', h = '';
+  for (var r = 0; r < 6; r++) for (var c = 0; c < 5; c++){
+    var d = (0.08 * (r * 5 + c)).toFixed(2);
+    h += '<rect class="sp-cell" style="animation-delay:' + d + 's" x="' + (60 + c * 98) + '" y="' + (24 + r * 30) + '" width="90" height="24" rx="4" fill="' + (c === 0 ? '#2a5d93' : '#173f6b') + '" stroke="#3b78b8" stroke-width="1"/>';
+  }
+  h += '<line x1="60" y1="132" x2="546" y2="132" stroke="#9ec5ee" stroke-width="1" stroke-dasharray="4 4" opacity=".6"/>';
+  h += '<path class="sp-line" d="M60,60 C200,80 300,120 380,132 S500,170 546,190" fill="none" stroke="#ffcf5c" stroke-width="3.5" stroke-linecap="round"/>';
+  h += '<circle class="sp-dot" cx="380" cy="132" r="7" fill="#ffcf5c"/><text class="sp-dot" x="388" y="122" fill="#ffe7a3" font-size="13" font-family="system-ui">%req = 0</text>';
+  svg.innerHTML = h;
+  var fin = false;
+  function end(){ if (fin) return; fin = true; $('splash').classList.add('out'); setTimeout(function(){ $('splash').style.display = 'none'; done(); }, 450); }
+  $('sp-skip').addEventListener('click', end);
+  setTimeout(end, 4000);
+  return end;
+}
+function init(){
+  // tema
+  var th = lsGet('theme') || ((window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light');
+  document.documentElement.dataset.theme = th;
+  $('theme').addEventListener('click', function(){ var t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; lsSet('theme', t); });
+  document.querySelectorAll('#tabs button').forEach(function(b){ b.addEventListener('click', function(){ setTab(b.dataset.tab); }); });
+  setTab(lsGet('tab') || 'premissas');
+  bindAll(); syncInputs();
+  $('reset').addEventListener('click', function(){ PREMISSAS.forEach(function(k){ S[k] = DEF[k]; }); syncInputs(); render(); });
+  $('set-save').addEventListener('click', function(){
+    var n = $('set-name').value.trim(); if (!n){ $('set-name').focus(); return; }
+    var sets = lsGet('sets') || {}; sets[n] = Object.assign({}, S); lsSet('sets', sets); refreshSets(); $('set-list').value = n;
+  });
+  $('set-load').addEventListener('click', function(){ var n = $('set-list').value, sets = lsGet('sets') || {}; if (sets[n]){ S = Object.assign({}, DEF, sets[n]); syncInputs(); render(); } });
+  $('set-del').addEventListener('click', function(){ var n = $('set-list').value, sets = lsGet('sets') || {}; if (sets[n] && confirm('Excluir o conjunto "' + n + '"?')){ delete sets[n]; lsSet('sets', sets); refreshSets(); } });
+  refreshSets();
+  $('tab-b1').addEventListener('click', function(e){ var tr = e.target.closest('tr[data-mat]'); if (!tr) return; selMat = parseFloat(tr.dataset.mat); render(); });
+  document.querySelectorAll('[data-exp]').forEach(function(b){ b.addEventListener('click', function(){ exportar(b.dataset.exp); }); });
+  document.querySelectorAll('[data-lab]').forEach(function(b){ b.addEventListener('click', function(){
+    var k = b.dataset.lab; S = Object.assign({}, DEF);
+    if (k === 'b'){ S.pv26 = 1e6; S.matC = 10; selMat = 10; }
+    if (k === 'fc'){ S.regime = 'LR'; S.ivaNovo = 9.52; S.celReq = -3.59036; }
+    syncInputs(); render(); setTab(k);
+  }); });
+  // manual: navegação e busca
+  var nav = $('man-nav'), arts = document.querySelectorAll('#man-body article');
+  arts.forEach(function(a){ var l = document.createElement('a'); l.href = '#' + a.id; l.textContent = a.querySelector('h3').textContent; l.dataset.for = a.id; nav.appendChild(l); });
+  $('man-q').addEventListener('input', function(){
+    var q = this.value.trim().toLowerCase();
+    arts.forEach(function(a){ var hit = !q || (a.textContent + ' ' + a.dataset.t).toLowerCase().indexOf(q) >= 0; a.classList.toggle('hide', !hit); nav.querySelector('[data-for="' + a.id + '"]').style.display = hit ? '' : 'none'; });
+  });
+  renderConf();
+  render();
+  // abertura e avisos
+  $('legal-ok').addEventListener('change', function(){ $('legal-go').disabled = !this.checked; });
+  $('legal-go').addEventListener('click', function(){ $('legal').hidden = true; });
+  App.skipSplash = initSplash(function(){ $('legal').hidden = false; });
+}
+
+var App = window.TabelaB1 = {Motor:Motor, COLS:COLS, DEF:DEF, P:P, calcCol:calcCol, tabelaB:tabelaB, conferencia:conferencia,
+  csvB:csvB, csvA:csvA, csvFc:csvFc, xlsxFiles:xlsxFiles, zip:zip, state:function(){ return S; }};
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+</body>
+</html>
