@@ -13,6 +13,8 @@ Este arquivo registra o estado atual do site, dos aplicativos publicados, da est
 
 ## Resumo do site
 
+Atualizada a Calculadora de Estrutural na rota `/estrutural/` com copia integral de `C:\Users\ACER\Documents\Downloads\Calculadora_Estrutural_com_FuroCheck (2).html`, com FuroCheck integrado. Preservados card e filtro Estruturas, sem alterar `/estruturacalc-pro/` ou `/furocheck-pro/`. Backup: `backups/estrutural-before-furocheck-20261219-202725.html`. Validados o manifesto incorporado, a sintaxe de oito scripts (incluindo recursos internos) e a presenca do aviso de responsabilidade tecnica. Verificacao nao representa homologacao dos calculos.
+
 Incluido o card 125 `FuroCheck Pro` na rota `/furocheck-pro/`, com copia integral de `C:\Users\ACER\Documents\Downloads\FuroCheck_Pro (1).html`. Disponivel em Todos, filtro `Estruturas`, busca e rodape. Avisos legais e regras do anexo preservados. Backup da home: `backups/index-before-furocheck-pro-20261219-195409.html`. Nenhum aplicativo existente alterado; publicacao nao representa homologacao das verificacoes estruturais.
 
 Incluido o card 124 `Assistente de reequilibrio contratual - Acordao TCU 3.290/2026-Plenario`, nome solicitado pelo usuario, na rota `/assistente-reequilibrio-contratual/`. Copia integral de `C:\Users\ACER\Documents\Downloads\Tabela_B1_Reequilibrio_2027.html`; titulo interno e conteudo do anexo preservados. Disponivel em Todos, filtro `Reforma Tributaria`, busca e rodape. Backup: `backups/index-before-assistente-reequilibrio-20261219-060953.html`. Nenhum aplicativo existente substituido; a inclusao do nome nao constitui verificacao juridica do acordao.
