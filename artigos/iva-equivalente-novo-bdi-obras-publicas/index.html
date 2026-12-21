@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IVA equivalente e o novo BDI em obras públicas: evolução metodológica e auditoria da carga tributária líquida. Excerto da Revista INCP, edição 005, páginas 152 a 169.">
+  <title>IVA equivalente e o novo BDI em obras públicas | Obras Inteligentes</title>
+  <link rel="stylesheet" href="../artigo.css">
+</head>
+<body data-pages="18">
+  <nav class="top">
+    <div class="top-inner">
+      <div class="brand">
+        <a href="/">Obras Inteligentes</a>
+        <a href="/#conteudo">Artigos</a>
+      </div>
+      <div class="actions">
+        <a class="btn" href="../pdfs/iva-equivalente-novo-bdi-obras-publicas.pdf" target="_blank" rel="noopener">Abrir PDF do artigo</a>
+        <a class="btn primary" href="../pdfs/iva-equivalente-novo-bdi-obras-publicas.pdf" download>Baixar PDF do artigo</a>
+        <a class="btn" href="https://incpbrasil.com.br/revista-incp-5a-edicao/" target="_blank" rel="noopener">Revista de origem</a>
+      </div>
+    </div>
+  </nav>
+  <header>
+    <div class="eyebrow">Tributação e orçamento</div>
+    <h1>IVA equivalente e o novo BDI em obras públicas: evolução metodológica e auditoria da carga tributária líquida</h1>
+    <p class="lead">Artigo publicado na Revista INCP, edição 005. Discussão metodológica sobre o IVA equivalente, a formação do BDI e a auditoria da carga tributária líquida em obras públicas.</p>
+    <div class="meta">
+      <span>Autores: Rafael Jardim Cavalcante, André Pachioni Baeta, Igo Guarino de Moura Sá, Sandra Patrícia Echeverria Fernandez e Alesi Teixeira Mendes</span>
+      <span>Revista INCP · edição 005</span>
+      <span>18 páginas · páginas originais 152 a 169</span>
+    </div>
+  </header>
+  <main class="viewer">
+    <div class="note">Este PDF separado contém exatamente as páginas 152 a 169 da revista, preservando o conteúdo e a formatação. Os apêndices que começam na página 170 não integram este excerto. A edição completa está disponível no link da revista de origem.</div>
+    <div class="pages" id="pages"></div>
+  </main>
+  <footer>www.obrasinteligentes.ia.br · Fonte: Revista INCP, edição 005.</footer>
+  <script>
+    const total = Number(document.body.dataset.pages);
+    const box = document.getElementById('pages');
+    for (let i = 1; i <= total; i++) {
+      const page = document.createElement('section');
+      page.className = 'page';
+      const n = String(i).padStart(2, '0');
+      const original = 151 + i;
+      page.innerHTML = `<img loading="lazy" decoding="async" src="pages/page-${n}.png" alt="Página original ${original} da Revista INCP: IVA equivalente e o novo BDI em obras públicas"><div class="page-caption">Página ${i} de ${total} do excerto · página ${original} da revista</div>`;
+      box.appendChild(page);
+    }
+  </script>
+</body>
+</html>

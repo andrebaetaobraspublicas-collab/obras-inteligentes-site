@@ -171,7 +171,7 @@ h1 .hl{color:var(--cyan)}
 .content .inner{position:relative;z-index:2;padding:clamp(72px,10vw,128px) clamp(20px,5vw,64px);max-width:1320px;margin:0 auto}
 .content .sec-head h2{color:#fff}
 .content .sec-head p{color:#b9c8d4}
-.posts{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .post{border:1px solid var(--rule);padding:32px 28px;transition:.25s;display:flex;flex-direction:column;color:inherit;text-decoration:none}
 .post:hover{border-color:var(--cyan);transform:translateY(-4px)}
 .post .cat{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--amber);text-transform:uppercase;margin-bottom:18px}
@@ -263,7 +263,7 @@ body.modal-open{overflow:hidden}
 }
 @media(min-width:1500px){
   .apps{grid-template-columns:repeat(5,1fr)}
-  .posts{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .posts{grid-template-columns:repeat(3,minmax(0,1fr))}
   .posts .post{padding:28px 20px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
@@ -2072,6 +2072,12 @@ body.modal-open{overflow:hidden}
         <div class="cat">Tributação e contratos</div>
         <h3>Reforma Tributária e Reequilíbrio nas Compras Públicas</h3>
         <p>Metodologia de cálculo dos impactos do IBS e da CBS na pesquisa de preços e no reequilíbrio econômico-financeiro de compras públicas.</p>
+        <div class="read">Ler artigo →</div>
+      </a>
+      <a class="post" href="/artigos/iva-equivalente-novo-bdi-obras-publicas/">
+        <div class="cat">Tributação e orçamento</div>
+        <h3>IVA equivalente e o novo BDI em obras públicas</h3>
+        <p>Evolução metodológica e auditoria da carga tributária líquida. Artigo publicado na Revista INCP, edição 005, páginas 152 a 169.</p>
         <div class="read">Ler artigo →</div>
       </a>
     </div>
