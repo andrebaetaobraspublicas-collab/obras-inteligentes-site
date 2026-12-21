@@ -13,6 +13,8 @@ Este arquivo registra o estado atual do site, dos aplicativos publicados, da est
 
 ## Resumo do site
 
+Incluido o card 126 `Credito de IVA no SICOR/MG v1.0` na rota `/credito-iva-sicor-mg/`, com copia integral de `C:\Users\ACER\Documents\Downloads\credito-iva-sicor-mg-v1.0.html`. Disponivel em Todos, filtro `Reforma Tributaria`, busca e rodape. Backup da home: `backups/index-before-credito-iva-sicor-mg-20261220-213933.html`. Nenhum aplicativo existente alterado.
+
 Atualizada a Calculadora de Estrutural na rota `/estrutural/` com copia integral de `C:\Users\ACER\Documents\Downloads\Calculadora_Estrutural_com_FuroCheck (2).html`, com FuroCheck integrado. Preservados card e filtro Estruturas, sem alterar `/estruturacalc-pro/` ou `/furocheck-pro/`. Backup: `backups/estrutural-before-furocheck-20261219-202725.html`. Validados o manifesto incorporado, a sintaxe de oito scripts (incluindo recursos internos) e a presenca do aviso de responsabilidade tecnica. Verificacao nao representa homologacao dos calculos.
 
 Incluido o card 125 `FuroCheck Pro` na rota `/furocheck-pro/`, com copia integral de `C:\Users\ACER\Documents\Downloads\FuroCheck_Pro (1).html`. Disponivel em Todos, filtro `Estruturas`, busca e rodape. Avisos legais e regras do anexo preservados. Backup da home: `backups/index-before-furocheck-pro-20261219-195409.html`. Nenhum aplicativo existente alterado; publicacao nao representa homologacao das verificacoes estruturais.
