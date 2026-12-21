@@ -13,6 +13,8 @@ Este arquivo registra o estado atual do site, dos aplicativos publicados, da est
 
 ## Resumo do site
 
+Incluidos os cards 127 `Credito de IVA na Goinfra v1.0` e 128 `Credito de IVA no DER/ES v1.0`, nas rotas `/credito-iva-goinfra-go/` e `/credito-iva-der-es/`. Copias integrais dos anexos `credito-iva-goinfra-go-v1.0 (1).html` e `credito-iva-der-es-v1.0.html`, da pasta Downloads do usuario. Ambos disponiveis em Todos, filtro `Reforma Tributaria`, busca e rodape. Backup da home: `backups/index-before-goinfra-der-es-20261221-080244.html`. Nenhum aplicativo existente alterado.
+
 Incluido o card 126 `Credito de IVA no SICOR/MG v1.0` na rota `/credito-iva-sicor-mg/`, com copia integral de `C:\Users\ACER\Documents\Downloads\credito-iva-sicor-mg-v1.0.html`. Disponivel em Todos, filtro `Reforma Tributaria`, busca e rodape. Backup da home: `backups/index-before-credito-iva-sicor-mg-20261220-213933.html`. Nenhum aplicativo existente alterado.
 
 Atualizada a Calculadora de Estrutural na rota `/estrutural/` com copia integral de `C:\Users\ACER\Documents\Downloads\Calculadora_Estrutural_com_FuroCheck (2).html`, com FuroCheck integrado. Preservados card e filtro Estruturas, sem alterar `/estruturacalc-pro/` ou `/furocheck-pro/`. Backup: `backups/estrutural-before-furocheck-20261219-202725.html`. Validados o manifesto incorporado, a sintaxe de oito scripts (incluindo recursos internos) e a presenca do aviso de responsabilidade tecnica. Verificacao nao representa homologacao dos calculos.
