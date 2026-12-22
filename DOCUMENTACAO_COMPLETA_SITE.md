@@ -13,6 +13,8 @@ Este arquivo registra o estado atual do site, dos aplicativos publicados, da est
 
 ## Resumo do site
 
+Incluido o card 130 `Credito de IVA na EMOP/RJ v1.0` na rota `/credito-iva-emop-rj/`, com copia integral de `C:\Users\ACER\Documents\Downloads\credito-iva-emop-rj-v1.0.html`. Disponivel em Todos, filtro `Reforma Tributaria`, busca e rodape. Backup da home em `backups/index-before-credito-iva-emop-rj-*.html`. Nenhum aplicativo existente alterado.
+
 Incluido o sexto artigo: `IVA equivalente e o novo BDI em obras publicas: evolucao metodologica e auditoria da carga tributaria liquida`, na rota `/artigos/iva-equivalente-novo-bdi-obras-publicas/`. Fonte: `https://incpbrasil.com.br/wp-content/uploads/2026/12/Revista-INCP_005.pdf` (pagina da revista: `https://incpbrasil.com.br/revista-incp-5a-edicao/`). Extraidas exatamente as paginas 152 a 169, inclusive: 18 paginas, com pypdf, antes da inclusao no site. PDF separado em `artigos/pdfs/iva-equivalente-novo-bdi-obras-publicas.pdf` e copia local em `output/pdf/iva-equivalente-novo-bdi-obras-publicas.pdf`. Os apendices a partir da pagina 170 foram excluidos conforme o intervalo solicitado; a pagina informa esse limite e referencia a revista. Leitura fiel por imagens PNG. Seis cards organizados em tres colunas nas telas largas; demais pontos responsivos preservados. Backup da home: `backups/index-before-sexto-artigo-incp-20261221-125701.html`.
 
 Incluido o card 129 `Credito de IVA no ORSE/SE v1.0` na rota `/credito-iva-orse-se/`, com copia integral de `C:\Users\ACER\Documents\Downloads\credito-iva-orse-se-v1.0.html`. Disponivel em Todos, filtro `Reforma Tributaria`, busca e rodape. Backup da home: `backups/index-before-credito-iva-orse-se-20261221-101852.html`. Nenhum aplicativo existente alterado.
