@@ -13,6 +13,8 @@ Este arquivo registra o estado atual do site, dos aplicativos publicados, da est
 
 ## Resumo do site
 
+Incluido o card 132 `Credito de IVA na Parana Edificacoes v1.0` na rota `/credito-iva-parana-edificacoes/`, com copia integral de `C:\Users\ACER\Documents\Downloads\credito-iva-parana-edificacoes-v1.0.html`. Disponivel em Todos, filtro `Reforma Tributaria`, busca e rodape. Backup da home em `backups/index-before-credito-iva-parana-edificacoes-*.html`. Nenhum aplicativo existente alterado.
+
 Incluido o card 131 `EstacaCalc Pro v1.0` na rota `/estacacalc-pro/`, com copia integral de `C:\Users\ACER\Documents\Downloads\EstacaCalc_Pro.html`. Disponivel em Todos, filtro `Estruturas`, busca e rodape. Backup da home em `backups/index-before-estacacalc-pro-*.html`. Nenhum aplicativo existente alterado.
 
 Incluido o card 130 `Credito de IVA na EMOP/RJ v1.0` na rota `/credito-iva-emop-rj/`, com copia integral de `C:\Users\ACER\Documents\Downloads\credito-iva-emop-rj-v1.0.html`. Disponivel em Todos, filtro `Reforma Tributaria`, busca e rodape. Backup da home em `backups/index-before-credito-iva-emop-rj-*.html`. Nenhum aplicativo existente alterado.
